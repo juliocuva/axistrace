@@ -2001,13 +2001,13 @@ export default function EUDRGeoreference({
                                 <span>{isCapturingScreenshot ? (isEn ? 'Generating Photo...' : 'Generando Foto...') : (isEn ? 'View Parcel Photo' : 'Ver Foto del Lote')}</span>
                             </button>
 
-                            {/* Download GeoJSON for TRACES NT */}
+                            {/* Unlock GeoJSON / Report via Self-Service Paywall */}
                             <button
-                                onClick={downloadGeoJsonFile}
-                                className="w-full bg-[#0C3C60] hover:bg-[#164e78] active:scale-98 text-[#FAF2CA] py-3 rounded-xl font-bold uppercase text-[10px] sm:text-[11px] tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px] border border-white/10"
+                                onClick={() => setShowDeliverableModal(true)}
+                                className="w-full bg-[#0C3C60] hover:bg-[#164e78] active:scale-98 text-[#FAF2CA] py-3 rounded-xl font-bold uppercase text-[10px] sm:text-[11px] tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px] border border-[#83DF9C]/35"
                             >
-                                <Download className="w-4 h-4 text-[#83DF9C]" />
-                                <span>GeoJSON EUDR</span>
+                                <Lock className="w-4 h-4 text-[#83DF9C]" />
+                                <span>{isEn ? 'Unlock GeoJSON' : 'Desbloquear GeoJSON'}</span>
                             </button>
                         </div>
 

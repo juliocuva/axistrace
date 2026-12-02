@@ -13,14 +13,14 @@ import {
     ArrowRight,
     ArrowLeft,
     Sparkles,
-    Copy,
-    Check,
+    Lock,
+    Unlock,
     Coffee,
     AlertTriangle
 } from 'lucide-react';
 import { CommodityType } from './EUDRGeoreference';
 import { generateEUDRCertificatePdf, EUDRCertificateData } from '../utils/pdfGenerator';
-import { NequiIcon, BancolombiaIcon } from './PaymentModal';
+import PaymentModal from './PaymentModal';
 import { Language } from '@/translations/content';
 import PrivacyPolicyModal from './PrivacyPolicyModal';
 
@@ -103,10 +103,10 @@ export default function DeliverableModal({ isOpen, onClose, data, lang = 'en' }:
     const [selectedVariety, setSelectedVariety] = useState('');
     const [customVariety, setCustomVariety] = useState('');
 
-    // Payment tab state
-    const [paymentTab, setPaymentTab] = useState<'nequi' | 'bancolombia'>('nequi');
-    const [copiedNequi, setCopiedNequi] = useState(false);
-    const [copiedBank, setCopiedBank] = useState(false);
+    // Self-service paywall state
+    const [isLotUnlocked, setIsLotUnlocked] = useState(false);
+    const [showCheckoutModal, setShowCheckoutModal] = useState(false);
+    const [selectedCheckoutPlan, setSelectedCheckoutPlan] = useState<'walk' | 'audit' | 'corporate'>('walk');
     const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
 
     // Data Treatment, Habeas Data & Truthfulness Checklist
@@ -141,7 +141,16 @@ export default function DeliverableModal({ isOpen, onClose, data, lang = 'en' }:
 
     useEffect(() => {
         setIsMounted(true);
-    }, []);
+        if (typeof window !== 'undefined') {
+            const params = new URLSearchParams(window.location.search);
+            const unlockedByParam = params.get('unlocked') === '1' || Boolean(params.get('session_id'));
+            const unlockedStorage = data.uid ? localStorage.getItem(`axistrace_unlocked_${data.uid}`) === '1' : false;
+            if (unlockedByParam && data.uid) {
+                localStorage.setItem(`axistrace_unlocked_${data.uid}`, '1');
+            }
+            setIsLotUnlocked(unlockedByParam || unlockedStorage);
+        }
+    }, [data.uid]);
 
     useEffect(() => {
         if (data.commodity) {
@@ -157,17 +166,23 @@ export default function DeliverableModal({ isOpen, onClose, data, lang = 'en' }:
     const currentComm = COMMODITY_OPTIONS.find(c => c.id === selectedCommodity) || COMMODITY_OPTIONS[0];
     const finalVariety = selectedVariety === 'Otra' ? (customVariety.trim() || 'Estándar') : (selectedVariety || 'Estándar');
 
-    const handleCopyNequi = () => {
-        navigator.clipboard.writeText('3013970002');
-        setCopiedNequi(true);
-        setTimeout(() => setCopiedNequi(false), 2500);
-    };
-
-    const handleCopyBank = () => {
-        navigator.clipboard.writeText('70890888702');
-        setCopiedBank(true);
-        setTimeout(() => setCopiedBank(false), 2500);
-    };
+    const checkoutPlanInfo = {
+        walk: {
+            title: isEn ? 'Digital Walk Pass (1–5 ha)' : 'Pase Caminata Digital (1–5 ha)',
+            priceUsd: '$25 USD',
+            priceCop: '~ 100.000 COP',
+        },
+        audit: {
+            title: isEn ? 'Satellite Polygon Check' : 'Verificación Satelital',
+            priceUsd: '$10 USD',
+            priceCop: '~ 40.000 COP',
+        },
+        corporate: {
+            title: isEn ? 'Corporate Bulk Pack (100 Lots)' : 'Bolsa Corporativa (100 Predios)',
+            priceUsd: '$650 USD',
+            priceCop: '~ 2.600.000 COP',
+        },
+    }[selectedCheckoutPlan];
 
     const handleDownloadPdf = async () => {
         setIsGeneratingPdf(true);
@@ -683,112 +698,139 @@ export default function DeliverableModal({ isOpen, onClose, data, lang = 'en' }:
                                 </div>
                             </div>
 
-                            {/* DOWNLOAD ACTION BUTTONS */}
-                            <div className="space-y-2">
-                                <button
-                                    onClick={handleDownloadPdf}
-                                    disabled={isGeneratingPdf}
-                                    className="w-full bg-[#83DF9C] hover:bg-[#6fd48b] active:scale-98 text-[#0C3C60] py-4 px-4 rounded-2xl font-black uppercase text-xs sm:text-sm tracking-wider transition-all shadow-xl flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
-                                >
-                                    <Download className="w-5 h-5" />
-                                    <span>{isGeneratingPdf ? (isEn ? 'Generating Report...' : 'Generando Informe...') : (isEn ? 'Download Georeferencing PDF Report' : 'Descargar Informe PDF de Georreferenciación')}</span>
-                                </button>
+                            {/* DOWNLOAD ACTION BUTTONS (GATED BY SELF-SERVICE PAYWALL) */}
+                            <div className="space-y-2.5">
+                                {isLotUnlocked ? (
+                                    <>
+                                        <div className="p-2.5 rounded-xl bg-[#0E5A36]/35 border border-[#83DF9C]/40 flex items-center gap-2 text-xs text-[#83DF9C] font-bold">
+                                            <Unlock className="w-4 h-4 shrink-0" />
+                                            <span>{isEn ? 'Lot unlocked — downloads ready' : 'Predio desbloqueado — descargas habilitadas'}</span>
+                                        </div>
+
+                                        <button
+                                            onClick={handleDownloadPdf}
+                                            disabled={isGeneratingPdf}
+                                            className="w-full bg-[#83DF9C] hover:bg-[#6fd48b] active:scale-98 text-[#0C3C60] py-4 px-4 rounded-2xl font-black uppercase text-xs sm:text-sm tracking-wider transition-all shadow-xl flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+                                        >
+                                            <Download className="w-5 h-5" />
+                                            <span>{isGeneratingPdf ? (isEn ? 'Generating Report...' : 'Generando Informe...') : (isEn ? 'Download Georeferencing PDF Report' : 'Descargar Informe PDF de Georreferenciación')}</span>
+                                        </button>
+
+                                        <div className="grid grid-cols-2 gap-2">
+                                            <button
+                                                onClick={handleDownloadGeoJson}
+                                                className="w-full bg-[#0C3C60] hover:bg-[#164e78] active:scale-98 text-white py-3 px-3 rounded-xl font-bold uppercase text-[10px] sm:text-[11px] tracking-wider transition-all border border-white/10 flex items-center justify-center gap-1.5 cursor-pointer"
+                                            >
+                                                <FileText className="w-4 h-4 text-[#83DF9C]" />
+                                                <span>TRACES NT GeoJSON</span>
+                                            </button>
+
+                                            <button
+                                                onClick={handleShareWhatsApp}
+                                                className="w-full bg-[#25D366] hover:bg-[#20ba5a] active:scale-98 text-white py-3 px-3 rounded-xl font-bold uppercase text-[10px] sm:text-[11px] tracking-wider transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                                            >
+                                                <Share2 className="w-4 h-4" />
+                                                <span>{isEn ? 'Share Summary' : 'Compartir Resumen'}</span>
+                                            </button>
+                                        </div>
+                                    </>
+                                ) : (
+                                    <div className="bg-gradient-to-b from-[#0C3C60] to-[#082840] p-4 rounded-2xl border-2 border-[#83DF9C]/45 space-y-3">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <div className="flex items-center gap-2">
+                                                <Lock className="w-4 h-4 text-[#83DF9C]" />
+                                                <span className="text-xs font-black uppercase text-[#FAF2CA] tracking-wider">
+                                                    {isEn ? 'Unlock Standardized Deliverables' : 'Desbloquear Entregables Estandarizados'}
+                                                </span>
+                                            </div>
+                                            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#83DF9C]/15 text-[#83DF9C] border border-[#83DF9C]/30">
+                                                {isEn ? 'Free Preview Ready' : 'Vista Previa Lista'}
+                                            </span>
+                                        </div>
+
+                                        <p className="text-[11px] text-white/75 leading-relaxed">
+                                            {isEn
+                                                ? 'Your parcel geometry, GFW check, and SHA-256 UID are ready. Select a self-service plan to unlock the RFC 7946 GeoJSON and A4 PDF report with QR.'
+                                                : 'Tu geometría, cruce GFW y sello SHA-256 UID ya están listos. Elige un plan autoservicio para desbloquear la descarga de GeoJSON RFC 7946 y el PDF A4 con QR.'}
+                                        </p>
+
+                                        {/* Locked deliverable previews */}
+                                        <div className="grid grid-cols-2 gap-2 opacity-75">
+                                            <div className="p-2.5 rounded-xl bg-black/30 border border-white/10 flex items-center gap-2 text-[11px] text-white/80">
+                                                <Lock className="w-3.5 h-3.5 text-[#83DF9C] shrink-0" />
+                                                <span>PDF A4 + QR</span>
+                                            </div>
+                                            <div className="p-2.5 rounded-xl bg-black/30 border border-white/10 flex items-center gap-2 text-[11px] text-white/80">
+                                                <Lock className="w-3.5 h-3.5 text-[#83DF9C] shrink-0" />
+                                                <span>GeoJSON RFC 7946</span>
+                                            </div>
+                                        </div>
+
+                                        {/* Plan selector */}
+                                        <div className="grid grid-cols-3 gap-1.5 text-[10px] font-bold">
+                                            <button
+                                                type="button"
+                                                onClick={() => setSelectedCheckoutPlan('audit')}
+                                                className={`p-2 rounded-xl border transition-all text-left cursor-pointer ${
+                                                    selectedCheckoutPlan === 'audit'
+                                                        ? 'bg-[#83DF9C]/20 border-[#83DF9C] text-white'
+                                                        : 'bg-black/30 border-white/10 text-white/70 hover:text-white'
+                                                }`}
+                                            >
+                                                <div className="font-black text-[#83DF9C]">$10 USD</div>
+                                                <div className="truncate">{isEn ? 'Satellite Check' : 'Verif. Satelital'}</div>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => setSelectedCheckoutPlan('walk')}
+                                                className={`p-2 rounded-xl border transition-all text-left cursor-pointer ${
+                                                    selectedCheckoutPlan === 'walk'
+                                                        ? 'bg-[#83DF9C]/20 border-[#83DF9C] text-white'
+                                                        : 'bg-black/30 border-white/10 text-white/70 hover:text-white'
+                                                }`}
+                                            >
+                                                <div className="font-black text-[#83DF9C]">$25 USD</div>
+                                                <div className="truncate">{isEn ? 'Digital Walk' : 'Caminata 1-5ha'}</div>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => setSelectedCheckoutPlan('corporate')}
+                                                className={`p-2 rounded-xl border transition-all text-left cursor-pointer ${
+                                                    selectedCheckoutPlan === 'corporate'
+                                                        ? 'bg-[#83DF9C]/20 border-[#83DF9C] text-white'
+                                                        : 'bg-black/30 border-white/10 text-white/70 hover:text-white'
+                                                }`}
+                                            >
+                                                <div className="font-black text-[#83DF9C]">$650 USD</div>
+                                                <div className="truncate">{isEn ? '100 Lots Pack' : 'Bolsa 100 Lotes'}</div>
+                                            </button>
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowCheckoutModal(true)}
+                                            className="w-full bg-[#83DF9C] hover:bg-[#9cf0b3] active:scale-98 text-[#040E17] py-3.5 px-4 rounded-xl font-black uppercase text-xs tracking-wider transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                                        >
+                                            <CreditCard className="w-4 h-4" />
+                                            <span>
+                                                {isEn
+                                                    ? `Pay ${checkoutPlanInfo.priceUsd} & Unlock Downloads`
+                                                    : `Pagar ${checkoutPlanInfo.priceUsd} y Desbloquear`}
+                                            </span>
+                                            <ArrowRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                )}
 
                                 {/* Institutional Notice Disclaimer */}
                                 <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[10px] text-amber-200/90 leading-relaxed">
                                     <span className="font-bold text-amber-300">
                                         {isEn ? 'Institutional Notice: ' : 'Aviso Institucional: '}
                                     </span>
-                                    {isEn 
+                                    {isEn
                                         ? 'First-mile pre-validation tool. Does not replace official institutional registries (such as SICA for coffee in Colombia) or operator due diligence under EUDR.'
                                         : 'Herramienta de primera milla y validación previa. No reemplaza el reporte oficial del SICA (FNC) ni la debida diligencia del operador (Reglamento UE 2023/1115).'}
                                 </div>
-
-                                <div className="grid grid-cols-2 gap-2">
-                                    <button
-                                        onClick={handleDownloadGeoJson}
-                                        className="w-full bg-[#0C3C60] hover:bg-[#164e78] active:scale-98 text-white py-3 px-3 rounded-xl font-bold uppercase text-[10px] sm:text-[11px] tracking-wider transition-all border border-white/10 flex items-center justify-center gap-1.5 cursor-pointer"
-                                    >
-                                        <FileText className="w-4 h-4 text-[#83DF9C]" />
-                                        <span>TRACES NT GeoJSON</span>
-                                    </button>
-
-                                    <button
-                                        onClick={handleShareWhatsApp}
-                                        className="w-full bg-[#25D366] hover:bg-[#20ba5a] active:scale-98 text-white py-3 px-3 rounded-xl font-bold uppercase text-[10px] sm:text-[11px] tracking-wider transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
-                                    >
-                                        <Share2 className="w-4 h-4" />
-                                        <span>{isEn ? 'Share on WhatsApp' : 'Compartir WhatsApp'}</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            {/* PAYMENT / ACTIVATION BOX */}
-                            <div className="bg-gradient-to-b from-[#0C3C60] to-[#082840] p-4 rounded-2xl border border-[#83DF9C]/30 space-y-3">
-                                <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-2">
-                                        <ShieldCheck className="w-4 h-4 text-[#83DF9C]" />
-                                        <span className="text-xs font-black uppercase text-[#FAF2CA] tracking-wider">
-                                            {isEn ? 'Lot Dossier Activation' : 'Activación del Expediente de Lote'}
-                                        </span>
-                                    </div>
-                                    <span className="text-xs font-black text-[#83DF9C] font-mono">
-                                        $25 USD (~ 100.000 COP)
-                                    </span>
-                                </div>
-
-                                <div className="flex rounded-xl bg-black/40 p-1 gap-1 border border-white/10">
-                                    <button
-                                        type="button"
-                                        onClick={() => setPaymentTab('nequi')}
-                                        className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                                            paymentTab === 'nequi' ? 'bg-[#83DF9C] text-[#0C3C60] font-black' : 'text-white/70 hover:text-white'
-                                        }`}
-                                    >
-                                        <NequiIcon className="w-4 h-4" />
-                                        <span>Nequi</span>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setPaymentTab('bancolombia')}
-                                        className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                                            paymentTab === 'bancolombia' ? 'bg-[#83DF9C] text-[#0C3C60] font-black' : 'text-white/70 hover:text-white'
-                                        }`}
-                                    >
-                                        <BancolombiaIcon className="w-4 h-4" />
-                                        <span>Bancolombia</span>
-                                    </button>
-                                </div>
-
-                                {paymentTab === 'nequi' ? (
-                                    <div className="flex items-center justify-between bg-black/30 p-2.5 rounded-xl border border-white/10 text-xs">
-                                        <div>
-                                            <span className="text-[10px] text-white/50 block">{isEn ? 'Nequi Number:' : 'Número Nequi:'}</span>
-                                            <span className="font-mono font-black text-white text-sm">301 397 0002</span>
-                                        </div>
-                                        <button
-                                            onClick={handleCopyNequi}
-                                            className="px-2.5 py-1.5 rounded-lg bg-[#83DF9C] text-[#0C3C60] font-bold text-[10px] uppercase flex items-center gap-1 cursor-pointer"
-                                        >
-                                            {copiedNequi ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                                            <span>{copiedNequi ? (isEn ? 'Copied' : 'Copiado') : (isEn ? 'Copy' : 'Copiar')}</span>
-                                        </button>
-                                    </div>
-                                ) : (
-                                    <div className="flex items-center justify-between bg-black/30 p-2.5 rounded-xl border border-white/10 text-xs">
-                                        <div>
-                                            <span className="text-[10px] text-white/50 block">{isEn ? 'Bancolombia Savings Account:' : 'Cta. Ahorros Bancolombia:'}</span>
-                                            <span className="font-mono font-black text-white text-sm">7089 0888702</span>
-                                        </div>
-                                        <button
-                                            onClick={handleCopyBank}
-                                            className="px-2.5 py-1.5 rounded-lg bg-[#83DF9C] text-[#0C3C60] font-bold text-[10px] uppercase flex items-center gap-1 cursor-pointer"
-                                        >
-                                            {copiedBank ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                                            <span>{copiedBank ? (isEn ? 'Copied' : 'Copiado') : (isEn ? 'Copy' : 'Copiar')}</span>
-                                        </button>
-                                    </div>
-                                )}
                             </div>
 
                             <button
@@ -809,6 +851,15 @@ export default function DeliverableModal({ isOpen, onClose, data, lang = 'en' }:
                 isOpen={privacyModalOpen}
                 onClose={() => setPrivacyModalOpen(false)}
                 lang={lang}
+            />
+
+            {/* Self-Service Checkout Modal */}
+            <PaymentModal
+                isOpen={showCheckoutModal}
+                onClose={() => setShowCheckoutModal(false)}
+                plan={checkoutPlanInfo}
+                lang={lang}
+                defaultTab="card"
             />
         </div>,
         document.body
