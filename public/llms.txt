@@ -1,0 +1,40 @@
+# AxisTrace
+
+> Digital first-mile perimeter georeferencing and satellite deforestation screening infrastructure supporting due diligence under the European Union Deforestation Regulation (EU) 2023/1115 (EUDR).
+
+AxisTrace is a self-service Progressive Web Application (PWA) enabling agricultural producers, cooperatives, agronomists, and exporters to capture parcel perimeter polygons offline on standard mobile smartphones, run automated post-2020 deforestation screenings against Global Forest Watch (GFW 30m) baselines, and generate verifiable RFC 7946 GeoJSON dossiers and cartographic PDF reports with SHA-256 cryptographic integrity seals (UID).
+
+## Core Information
+
+- **Website**: https://axistrace.app
+- **Field Terminal App**: https://axistrace.app/terminal
+- **Target Regulation**: Regulation (EU) 2023/1115 (EUDR) & TRACES NT customs readiness
+- **Deforestation Cutoff Date**: December 31, 2020 (EUDR Art. 2)
+- **Supported Commodities**: Coffee (HS 0901), Cocoa (HS 1801), Oil Palm (HS 1511), Cattle & Beef/Leather (HS 0102), Rubber (HS 4001), Wood (HS 4403), Soy.
+- **Access Model**: 100% Web-based self-service (PWA). Zero App Store or Google Play downloads required. Operates offline in the field under dense forest canopy.
+
+## Technical Standards & Formats
+
+- **Coordinate System**: WGS84 CRS84 (`urn:ogc:def:crs:OGC:1.3:CRS84`) with strict `[longitude, latitude]` order (IETF RFC 7946).
+- **Geometric Topology**: Closed linear rings (first vertex identical to last vertex), polygon validity checks, and auto-repair for vertex sequences.
+- **Integrity Seal (UID)**: SHA-256 cryptographic fingerprint calculated over timestamp, ordered vertices, and plot metadata to mitigate manual tampering.
+- **Anti-Spoofing & Filtering**: Pocket mode with IMU inertial telemetry detection, deadband threshold (<1.2 m), and GNSS spurious jump rejection (>35 m).
+- **Satellite Deforestation Baseline**: Automated screening against Global Forest Watch (GFW) tree cover loss baselines post-December 31, 2020.
+- **Export Deliverables**: Standardized RFC 7946 GeoJSON payload + A4 Cartographic PDF Dossier with scannable QR verification code.
+
+## Pricing Plans (100% Self-Service, Zero Meetings)
+
+- **Free Field Trial ($0 USD)**: Test 1 parcel in the Field Terminal before unlocking standardized deliverables.
+- **Satellite Polygon Check ($10 USD / plot, ~40,000 COP)**: For parcels with existing surveyor coordinates. Performs topological polygon repair, post-2020 satellite screening, and generates RFC 7946 GeoJSON + PDF report.
+- **Digital Walk Pass ($25 USD / base plot 1–5 ha, ~100,000 COP)**: On-site smartphone field mapping with deadband filtering, pocket mode, satellite screening, and complete GeoJSON dossier with UID.
+- **Additional Hectares ($3 USD / ha, ~12,000 COP/ha)**: Scalable rate for large oil palm plantations, extensive cattle ranches, or agroforestry cacao estates from the 6th hectare upward.
+- **Corporate Bulk Pack ($650 USD / 100 plots, ~2,600,000 COP total)**: Designed for exporter cooperatives and grower associations ($6.50 USD/plot) with centralized dashboard and bulk RFC 7946 batch export.
+- **Payment Rails**: Instant self-service checkout via credit/debit card, PSE, and corporate electronic invoicing.
+
+## Key Links & Documentation
+
+- [Field Terminal (Try Free)](https://axistrace.app/terminal): Browser-based GPS polygon capture interface.
+- [Self-Service Plans & Checkout](https://axistrace.app/#planes): Transparent per-lot and bulk pricing with instant card/PSE checkout.
+- [Full LLM Specification & FAQs](https://axistrace.app/llms-full.txt): In-depth legal, mathematical, and data structure documentation.
+- [Privacy Policy](https://axistrace.app/privacidad): Data protection and geolocation handling policy.
+- [Support Email](mailto:contacto@axistrace.app): Technical and billing support.

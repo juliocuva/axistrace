@@ -17,17 +17,20 @@ import {
     Activity,
     Zap,
     CreditCard,
-    Landmark
+    Landmark,
+    ChevronDown,
+    HelpCircle
 } from 'lucide-react';
 import { translations, Language } from '@/translations/content';
 import ScopeTimeline from '@/components/ScopeTimeline';
-import WhatsAppFloating, { WhatsAppIcon } from '@/components/WhatsAppFloating';
-import PaymentModal, { PlanPaymentInfo, BancolombiaIcon, NequiIcon } from '@/components/PaymentModal';
+import PaymentModal, { PlanPaymentInfo } from '@/components/PaymentModal';
+import SupportAgentWidget from '@/components/SupportAgentWidget';
 
 export default function LandingPage() {
     const [lang, setLang] = useState<Language>('en');
+    const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
     const [paymentModalOpen, setPaymentModalOpen] = useState(false);
-    const [paymentModalTab, setPaymentModalTab] = useState<'nequi' | 'bank' | 'international'>('nequi');
+    const [paymentModalTab, setPaymentModalTab] = useState<'card' | 'pse' | 'bank'>('card');
     const [selectedPlanForPayment, setSelectedPlanForPayment] = useState<PlanPaymentInfo | null>(null);
     const t = translations[lang];
 
@@ -35,7 +38,7 @@ export default function LandingPage() {
         title: string,
         priceUsd: string,
         priceCop: string,
-        tab: 'nequi' | 'bank' | 'international' = 'nequi'
+        tab: 'card' | 'pse' | 'bank' = 'card'
     ) => {
         setSelectedPlanForPayment({ title, priceUsd, priceCop });
         setPaymentModalTab(tab);
@@ -73,6 +76,7 @@ export default function LandingPage() {
                         <a href="#alcance" className="hover:text-[#83DF9C] transition-colors">{t.nav.scope}</a>
                         <a href="#plataforma" className="hover:text-[#83DF9C] transition-colors">{t.nav.solutions}</a>
                         <a href="#planes" className="hover:text-[#83DF9C] transition-colors">{t.nav.pricing}</a>
+                        <a href="#faq" className="hover:text-[#83DF9C] transition-colors">{t.nav.faq}</a>
                     </nav>
 
                     <div className="flex items-center gap-3">
@@ -103,18 +107,10 @@ export default function LandingPage() {
                         </div>
 
                         <a
-                            href={`https://wa.me/573013970002?text=${encodeURIComponent(
-                                lang === 'es'
-                                    ? 'Hola, me gustaría contactarme para recibir más información y asesoría sobre georreferenciación EUDR con AxisTRACE.'
-                                    : 'Hello, I would like to contact you for more information and advisory on AxisTRACE EUDR georeferencing.'
-                            )}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF2CA] text-[#040E17] font-black text-xs transition-all shadow-md hover:scale-[1.03] border border-white/30"
-                            title="WhatsApp: +57 301 397 0002"
+                            href="#planes"
+                            className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-all border border-white/15"
                         >
-                            <WhatsAppIcon className="w-4 h-4 text-[#040E17] fill-current" />
-                            <span>{lang === 'es' ? 'Contáctame' : 'Contact me'}</span>
+                            <span>{t.nav.pricing}</span>
                         </a>
 
                         <Link
@@ -179,46 +175,16 @@ export default function LandingPage() {
                             </Link>
                             <a
                                 href="#planes"
-                                className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#040E17]/70 hover:bg-[#040E17] backdrop-blur-md border border-[#FAF2CA]/30 text-xs font-bold text-white transition-all flex items-center justify-center gap-2"
+                                className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#040E17]/75 hover:bg-[#040E17] backdrop-blur-md border border-[#FAF2CA]/30 text-xs font-bold text-white transition-all flex items-center justify-center gap-2"
                             >
                                 <FileText className="w-4 h-4 text-[#83DF9C]" />
                                 <span>{t.hero.ctaSecondary}</span>
                             </a>
                         </div>
-                        <div className="mt-3 text-[11px] text-[#FAF2CA]/60 flex items-center gap-2">
+                        <div className="mt-3 text-[11px] text-[#FAF2CA]/70 flex flex-wrap items-center gap-2">
                             <span>✓ {t.hero.perks[0]}</span>
                             <span>•</span>
                             <span>✓ {t.hero.perks[1]}</span>
-                        </div>
-                    </div>
-
-                    {/* Floating Telemetry Card */}
-                    <div className="absolute top-8 right-8 hidden lg:block w-72 rounded-2xl bg-[#040E17]/85 backdrop-blur-xl border border-[#83DF9C]/30 p-4 shadow-2xl">
-                        <div className="flex items-center justify-between pb-3 border-b border-[#0C3C60]">
-                            <div className="flex items-center gap-2 text-xs font-bold text-white">
-                                <Activity className="w-4 h-4 text-[#83DF9C] animate-pulse" />
-                                <span>{t.hero.telemetry.title}</span>
-                            </div>
-                            <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded bg-[#83DF9C]/20 text-[#83DF9C]">
-                                {t.hero.telemetry.status}
-                            </span>
-                        </div>
-                        <div className="mt-3 space-y-2.5 text-xs">
-                            <div className="flex justify-between items-center">
-                                <span className="text-[#FAF2CA]/60">{t.hero.telemetry.accuracy}</span>
-                                <span className="font-bold text-[#83DF9C]">{t.hero.telemetry.accuracyVal}</span>
-                            </div>
-                            <div className="w-full bg-[#0C3C60]/60 rounded-full h-1.5 overflow-hidden">
-                                <div className="bg-[#83DF9C] h-full w-[94%]" />
-                            </div>
-                            <div className="flex justify-between items-center text-[11px]">
-                                <span className="text-[#FAF2CA]/60">{t.hero.telemetry.deforestation}</span>
-                                <span className="font-semibold text-white">{t.hero.telemetry.deforestationVal}</span>
-                            </div>
-                            <div className="flex justify-between items-center text-[11px]">
-                                <span className="text-[#FAF2CA]/60">{t.hero.telemetry.crypto}</span>
-                                <span className="font-mono text-[#83DF9C] text-[10px]">{t.hero.telemetry.cryptoVal}</span>
-                            </div>
                         </div>
                     </div>
 
@@ -241,82 +207,98 @@ export default function LandingPage() {
                 </div>
             </section>
 
-
-
-            {/* SECCIÓN ALCANCE AGRO CON TRAZO PERIMETRAL EN SCROLL */}
-            <ScopeTimeline t={t} />
-
-            {/* ========================================================================= */}
-            {/* SECCIÓN UNIFICADA Y CONDENSADA (REEMPLAZA LAS 2 SECCIONES ANTERIORES)      */}
-            {/* Combina: 3 Cards Fotográficas + 4 Métricas Clave de Ingeniería en 1 Sola  */}
-            {/* ========================================================================= */}
-            <section id="plataforma" className="relative z-10 py-20 sm:py-28 px-4 border-t border-[#0C3C60]/50 bg-gradient-to-b from-[#040E17] via-[#082840]/30 to-[#040E17]">
-                <div className="max-w-6xl mx-auto">
-                    {/* Header */}
-                    <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                        <div>
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#83DF9C]/10 text-[#83DF9C] text-xs font-bold uppercase tracking-wider mb-3 border border-[#83DF9C]/25">
-                                <Zap className="w-3.5 h-3.5 text-[#83DF9C]" />
-                                <span>{t.unifiedPlatform.tag}</span>
-                            </div>
-                            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-                                {t.unifiedPlatform.title1} <br className="hidden sm:inline" />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#83DF9C] via-[#FAF2CA] to-[#83DF9C]">
-                                    {t.unifiedPlatform.title2}
-                                </span>
-                            </h2>
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#FAF2CA]/70 max-w-md">
-                            {t.unifiedPlatform.subtitle}
-                        </p>
-                    </div>
-
-                    {/* Las 3 Cards de Plataforma (Diseño Minimalista High-Tech sin Imágenes) */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {t.unifiedPlatform.cards.map((card, idx) => {
-                            const icons = [
-                                <Smartphone key="0" className="w-5 h-5" />,
-                                <Satellite key="1" className="w-5 h-5" />,
-                                <FileText key="2" className="w-5 h-5" />
-                            ];
-                            return (
-                                <div 
-                                    key={idx} 
-                                    className="group rounded-3xl p-7 bg-gradient-to-b from-[#082840]/90 to-[#040E17]/90 border border-[#0C3C60] hover:border-[#83DF9C]/60 hover:shadow-2xl hover:shadow-[#83DF9C]/10 transition-all duration-300 flex flex-col justify-between"
-                                >
-                                    <div>
-                                        {/* Top Icon & Tag */}
-                                        <div className="flex items-center justify-between gap-3 mb-6">
-                                            <div className="w-12 h-12 rounded-2xl bg-[#83DF9C]/10 border border-[#83DF9C]/30 text-[#83DF9C] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#83DF9C] group-hover:text-[#040E17] transition-all duration-300">
-                                                {icons[idx] || <CheckCircle2 className="w-5 h-5" />}
-                                            </div>
-                                            <div className="px-3 py-1 rounded-full bg-[#040E17] border border-[#0C3C60] text-[10px] font-bold text-[#83DF9C] tracking-wide">
-                                                {card.tag}
-                                            </div>
-                                        </div>
-
-                                        {/* Text Info */}
-                                        <h3 className="text-lg font-bold text-white mb-3 group-hover:text-[#83DF9C] transition-colors">
-                                            {card.title}
-                                        </h3>
-                                        <p className="text-xs text-[#FAF2CA]/70 leading-relaxed mb-6">
-                                            {card.desc}
-                                        </p>
-                                    </div>
-
-                                    {/* Bottom Bullet */}
-                                    <div className="pt-4 border-t border-[#0C3C60]/60">
-                                        <div className="flex items-center gap-2 text-xs font-semibold text-[#83DF9C]">
-                                            <CheckCircle2 className="w-4 h-4 shrink-0" />
-                                            <span>{card.bullet}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            );
-                        })}
+            {/* TRUST & STANDARDS BAR (SEO / GEO) */}
+            <section aria-label="Technical Standards" className="relative z-10 py-6 px-4 bg-[#040E17] border-b border-[#0C3C60]/50">
+                <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#FAF2CA]/60">
+                        {t.trust.label}
+                    </span>
+                    <div className="flex flex-wrap items-center justify-center gap-2.5">
+                        {t.trust.badges.map((badge, idx) => (
+                            <span
+                                key={idx}
+                                className="px-3 py-1 rounded-full bg-[#082840] border border-[#0C3C60] text-[11px] font-semibold text-[#83DF9C]"
+                            >
+                                {badge}
+                            </span>
+                        ))}
                     </div>
                 </div>
             </section>
+
+            {/* SECCIÓN DEMO & CÓMO FUNCIONA (DESPUÉS DEL HERO) */}
+            <section id="plataforma" className="relative z-10 py-16 sm:py-24 px-4 bg-gradient-to-b from-[#040E17] via-[#082840]/35 to-[#040E17] border-b border-[#0C3C60]/50">
+                <div className="max-w-5xl mx-auto">
+                    <div className="rounded-3xl bg-[#040E17]/90 border border-[#83DF9C]/35 p-6 sm:p-8 shadow-2xl space-y-6">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#0C3C60]">
+                            <div className="flex items-center gap-2.5">
+                                <Activity className="w-5 h-5 text-[#83DF9C] animate-pulse" />
+                                <h2 className="text-lg sm:text-2xl font-black text-white">{t.hero.demo.title}</h2>
+                            </div>
+                            <span className="text-[11px] uppercase font-black px-3 py-1 rounded-full bg-[#83DF9C]/20 text-[#83DF9C] border border-[#83DF9C]/30">
+                                {t.hero.demo.badge}
+                            </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div className="lg:col-span-7 space-y-4">
+                                <p className="text-xs sm:text-sm text-[#FAF2CA]/85 leading-relaxed">
+                                    {t.hero.demo.subtitle}
+                                </p>
+                                <ul className="space-y-3 text-xs sm:text-sm text-white font-medium">
+                                    {t.hero.demo.steps.map((step, idx) => (
+                                        <li key={idx} className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#082840]/65 border border-[#0C3C60]">
+                                            <CheckCircle2 className="w-4 h-4 text-[#83DF9C] shrink-0 mt-0.5" />
+                                            <span>{step}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <div className="lg:col-span-5 space-y-4">
+                                {process.env.NEXT_PUBLIC_DEMO_VIDEO_URL && (
+                                    <div className="aspect-video w-full rounded-2xl overflow-hidden border border-[#0C3C60] bg-black">
+                                        <iframe
+                                            src={process.env.NEXT_PUBLIC_DEMO_VIDEO_URL}
+                                            title={t.hero.demo.title}
+                                            className="w-full h-full"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowFullScreen
+                                        />
+                                    </div>
+                                )}
+
+                                <div className="grid grid-cols-3 gap-2.5 text-[11px]">
+                                    <div className="p-3 rounded-xl bg-[#082840]/70 border border-[#0C3C60]">
+                                        <div className="text-[#FAF2CA]/55">{t.hero.telemetry.accuracy}</div>
+                                        <div className="font-bold text-[#83DF9C] mt-1">{t.hero.telemetry.accuracyVal}</div>
+                                    </div>
+                                    <div className="p-3 rounded-xl bg-[#082840]/70 border border-[#0C3C60]">
+                                        <div className="text-[#FAF2CA]/55">{t.hero.telemetry.deforestation}</div>
+                                        <div className="font-bold text-white mt-1">{t.hero.telemetry.deforestationVal}</div>
+                                    </div>
+                                    <div className="p-3 rounded-xl bg-[#082840]/70 border border-[#0C3C60]">
+                                        <div className="text-[#FAF2CA]/55">{t.hero.telemetry.crypto}</div>
+                                        <div className="font-mono font-bold text-[#83DF9C] mt-1">{t.hero.telemetry.cryptoVal}</div>
+                                    </div>
+                                </div>
+
+                                <Link
+                                    href="/terminal"
+                                    className="w-full py-3.5 px-5 rounded-xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-xs sm:text-sm font-black text-[#040E17] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#83DF9C]/20"
+                                >
+                                    <Compass className="w-4 h-4" />
+                                    <span>{t.hero.demo.cta}</span>
+                                    <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* SECCIÓN ALCANCE AGRO CON TRAZO PERIMETRAL EN SCROLL */}
+            <ScopeTimeline t={t} />
 
             {/* SECCIÓN PLANES & PRECIOS (Tonos Unificados con la Terminal y App) */}
             <section id="planes" className="relative z-10 py-20 sm:py-28 px-4 bg-[#082840] text-[#FAF2CA] border-y border-[#0C3C60]/60">
@@ -333,7 +315,59 @@ export default function LandingPage() {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
+
+                        {/* Plan 1: Satellite Polygon Check ($10) */}
+                        <div className="p-6 sm:p-7 rounded-3xl bg-[#0C3C60]/30 border border-[#0C3C60]/70 shadow-xl flex flex-col justify-between text-[#FAF2CA]">
+                            <div>
+                                <div className="flex items-center justify-between mb-4">
+                                    <div className="w-10 h-10 rounded-xl bg-[#0C3C60]/50 border border-[#0C3C60] flex items-center justify-center text-[#83DF9C]">
+                                        <Satellite className="w-5 h-5" />
+                                    </div>
+                                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#0C3C60]/50 text-[#FAF2CA]/80 border border-[#0C3C60]">
+                                        {t.pricing.plans.audit.badge}
+                                    </span>
+                                </div>
+                                <h3 className="text-lg font-bold text-white mb-1">{t.pricing.plans.audit.title}</h3>
+                                <p className="text-xs text-[#FAF2CA]/70 mb-6">
+                                    {t.pricing.plans.audit.subtitle}
+                                </p>
+
+                                <div className="mb-6 pb-6 border-b border-[#0C3C60]/60">
+                                    <div className="flex items-baseline gap-1">
+                                        <span className="text-3xl font-black text-white">{t.pricing.plans.audit.price}</span>
+                                        <span className="text-xs text-[#FAF2CA]/60 font-semibold">{t.pricing.plans.audit.unit}</span>
+                                    </div>
+                                    <div className="text-[11px] text-[#83DF9C] font-bold mt-0.5">
+                                        {t.pricing.plans.audit.ref}
+                                    </div>
+                                </div>
+
+                                <ul className="space-y-2.5 text-xs text-[#FAF2CA]/85">
+                                    {t.pricing.plans.audit.features.map((f, idx) => (
+                                        <li key={idx} className="flex items-start gap-2">
+                                            <CheckCircle2 className="w-4 h-4 text-[#83DF9C] shrink-0 mt-0.5" />
+                                            <span>{f}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <div className="mt-8">
+                                <button
+                                    onClick={() => openPaymentForPlan(
+                                        t.pricing.plans.audit.title,
+                                        t.pricing.plans.audit.price,
+                                        t.pricing.plans.audit.ref,
+                                        'card'
+                                    )}
+                                    className="w-full py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-black text-white text-center transition-all flex items-center justify-center gap-2 shadow-md"
+                                >
+                                    <span>{t.pricing.plans.audit.cta}</span>
+                                    <ArrowRight className="w-3.5 h-3.5 text-white" />
+                                </button>
+                            </div>
+                        </div>
 
                         {/* Plan 2: Featured (Tarjeta Destacada) */}
                         <div className="p-6 sm:p-7 rounded-3xl bg-[#0C3C60]/40 text-white border-2 border-[#83DF9C] shadow-2xl shadow-[#83DF9C]/10 flex flex-col justify-between relative scale-[1.02]">
@@ -389,12 +423,12 @@ export default function LandingPage() {
                                     onClick={() => openPaymentForPlan(
                                         t.pricing.plans.walk.title,
                                         t.pricing.plans.walk.price,
-                                        t.pricing.plans.walk.ref
+                                        t.pricing.plans.walk.ref,
+                                        'card'
                                     )}
                                     className="mt-2.5 w-full py-2.5 px-3 rounded-xl bg-[#E6EAEC] hover:bg-white border border-[#082840]/20 text-[11px] font-bold text-[#082840] text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
                                 >
-                                    <Image src="/images/nequi-dark.png" alt="Nequi" width={52} height={18} className="h-3.5 w-auto object-contain mr-1" />
-                                    <span>{lang === 'es' ? 'Transferencia' : 'Transfer'}</span>
+                                    <span>{lang === 'es' ? 'Pagar con Tarjeta / PSE' : 'Pay by Card / Instant'}</span>
                                 </button>
                             </div>
                         </div>
@@ -436,19 +470,18 @@ export default function LandingPage() {
                             </div>
 
                             <div className="mt-8">
-                                <a
-                                    href={t.pricing.plans.corporate.ctaHref || `https://wa.me/573013970002?text=${encodeURIComponent(
-                                        lang === 'es'
-                                            ? 'Hola, me interesa adquirir la Bolsa Corporativa (100 predios) de AxisTRACE.'
-                                            : 'Hello, I am interested in the Corporate Bulk Pack (100 lots) for AxisTRACE.'
-                                    )}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full py-3.5 px-4 rounded-xl bg-[#082840] hover:bg-[#0C3C60] border border-[#0C3C60] text-xs font-black text-white text-center transition-all flex items-center justify-center gap-2 group shadow-md"
+                                <button
+                                    onClick={() => openPaymentForPlan(
+                                        t.pricing.plans.corporate.title,
+                                        t.pricing.plans.corporate.price,
+                                        t.pricing.plans.corporate.ref,
+                                        'card'
+                                    )}
+                                    className="w-full py-3.5 px-4 rounded-xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-xs font-black text-[#040E17] text-center transition-all flex items-center justify-center gap-2 shadow-md"
                                 >
-                                    <WhatsAppIcon className="w-4 h-4 text-white fill-current group-hover:scale-110 transition-transform" />
-                                    <span>{lang === 'es' ? 'Contactar por WhatsApp' : 'Chat on WhatsApp'}</span>
-                                </a>
+                                    <span>{t.pricing.plans.corporate.cta}</span>
+                                    <ArrowRight className="w-3.5 h-3.5 text-[#040E17]" />
+                                </button>
 
                                 <button
                                     onClick={() => openPaymentForPlan(
@@ -459,118 +492,188 @@ export default function LandingPage() {
                                     )}
                                     className="mt-2.5 w-full py-2.5 px-3 rounded-xl bg-[#E6EAEC] hover:bg-white border border-[#082840]/20 text-[11px] font-bold text-[#082840] text-center transition-all flex items-center justify-center gap-1.5"
                                 >
-                                    <Image src="/images/bancolombia-dark.png" alt="Bancolombia" width={75} height={18} className="h-3.5 w-auto object-contain mr-1" />
-                                    <span>{lang === 'es' ? 'Transferencia Bancaria / Factura' : 'Bank Wire / Invoice'}</span>
+                                    <span>{lang === 'es' ? 'Factura Corporativa / PSE' : 'Corporate Invoice / PSE'}</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
+                    {/* Add-ons & Technical Deliverables Strip */}
+                    <div className="mt-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="p-5 rounded-2xl bg-[#040E17]/70 border border-[#0C3C60] flex items-center justify-between gap-4">
+                            <div className="flex items-start gap-3">
+                                <PlusCircle className="w-5 h-5 text-[#83DF9C] shrink-0 mt-0.5" />
+                                <div>
+                                    <div className="text-xs font-black text-white">{t.pricing.addons.extraHa.title}</div>
+                                    <p className="text-[11px] text-[#FAF2CA]/70 mt-0.5">{t.pricing.addons.extraHa.desc}</p>
+                                </div>
+                            </div>
+                            <div className="text-right shrink-0">
+                                <div className="text-sm font-black text-[#83DF9C]">{t.pricing.addons.extraHa.price}</div>
+                                <div className="text-[10px] text-[#FAF2CA]/60">{t.pricing.addons.extraHa.ref}</div>
+                            </div>
+                        </div>
 
-
+                        <div className="p-5 rounded-2xl bg-[#040E17]/70 border border-[#0C3C60] flex items-center justify-between gap-4">
+                            <div className="flex items-start gap-3">
+                                <FileText className="w-5 h-5 text-[#83DF9C] shrink-0 mt-0.5" />
+                                <div>
+                                    <div className="text-xs font-black text-white">{t.pricing.addons.deliverables.title}</div>
+                                    <p className="text-[11px] text-[#FAF2CA]/70 mt-0.5">{t.pricing.addons.deliverables.desc}</p>
+                                </div>
+                            </div>
+                            <span className="px-2.5 py-1 rounded-full bg-[#83DF9C]/15 border border-[#83DF9C]/30 text-[#83DF9C] text-[10px] font-black uppercase shrink-0">
+                                {t.pricing.addons.deliverables.badge}
+                            </span>
+                        </div>
+                    </div>
 
                 </div>
             </section>
 
-            {/* CTA FINAL */}
-            <section className="relative z-10 py-36 sm:py-52 px-4 text-center overflow-hidden">
-                {/* Full-width Section Background Image showing the mountain peaks clearly */}
-                <div className="absolute inset-0 z-0">
-                    <Image
-                        src="/images/hero-agritech.jpg"
-                        alt="AxisTrace Agritech Mountain Field"
-                        fill
-                        className="object-cover object-[center_25%] sm:object-top filter brightness-[0.92] contrast-[1.08]"
-                    />
-                    {/* Minimal overlays so the mountain and sky are clearly visible */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#02070D] via-transparent to-transparent opacity-90" />
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#040E17]/50 via-transparent to-transparent" />
-                </div>
+            {/* SECCIÓN FAQ (Preguntas Frecuentes / Base de Conocimiento IA) */}
+            <section id="faq" className="relative z-10 py-24 px-4 bg-[#051421] border-t border-[#0C3C60]/60">
+                <div className="max-w-4xl mx-auto">
+                    <div className="text-center mb-12">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#83DF9C]/10 border border-[#83DF9C]/30 text-[#83DF9C] text-xs font-bold uppercase tracking-wider mb-3">
+                            <HelpCircle className="w-3.5 h-3.5" />
+                            <span>{t.faq.tag}</span>
+                        </div>
+                        <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                            {t.faq.title}
+                        </h2>
+                        <p className="mt-3 text-sm sm:text-base text-[#FAF2CA]/75 max-w-2xl mx-auto">
+                            {t.faq.subtitle}
+                        </p>
+                    </div>
 
-                <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-                    <h2 className="text-3xl sm:text-5xl font-black text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] tracking-tight">
-                        {t.finalCta.title}
-                    </h2>
-                    <p className="mt-4 text-sm sm:text-base text-[#FAF2CA] font-medium max-w-xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)] leading-relaxed">
-                        {t.finalCta.subtitle}
-                    </p>
-                    <div className="mt-8 flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto items-center justify-center">
-                        <Link
-                            href="/terminal"
-                            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-[#040E17] font-black text-sm shadow-xl shadow-[#83DF9C]/25 hover:scale-105 transition-all flex items-center justify-center gap-2"
-                        >
-                            <Compass className="w-5 h-5 text-[#040E17]" />
-                            <span>{t.finalCta.button}</span>
-                            <ArrowRight className="w-4 h-4 text-[#040E17]" />
-                        </Link>
-                        <a
-                            href={`https://wa.me/573013970002?text=${encodeURIComponent(
-                                lang === 'es'
-                                    ? 'Hola, me gustaría contactarme para recibir más información y asesoría sobre georreferenciación EUDR con AxisTRACE.'
-                                    : 'Hello, I would like to contact you for more information and advisory on AxisTRACE EUDR georeferencing.'
-                            )}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full sm:w-auto px-6 py-4 rounded-xl bg-white hover:bg-[#FAF2CA] text-[#040E17] font-black text-sm shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2 border border-white/40"
-                        >
-                            <WhatsAppIcon className="w-5 h-5 text-[#040E17] fill-current" />
-                            <span>{lang === 'es' ? 'Contáctame' : 'Contact me'}</span>
-                        </a>
+                    <div className="space-y-3.5">
+                        {t.faq.items.map((item, index) => {
+                            const isOpen = openFaqIndex === index;
+                            return (
+                                <div
+                                    key={index}
+                                    className="rounded-2xl border border-[#0C3C60] bg-[#082840]/70 hover:border-[#83DF9C]/50 transition-all overflow-hidden"
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                                        className="w-full py-4.5 px-6 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-[#83DF9C] transition-colors"
+                                        aria-expanded={isOpen}
+                                    >
+                                        <span className="flex items-center gap-3">
+                                            <span className="text-[#83DF9C] font-mono text-xs font-black">
+                                                0{index + 1}
+                                            </span>
+                                            {item.q}
+                                        </span>
+                                        <ChevronDown
+                                            className={`w-5 h-5 text-[#83DF9C] transition-transform duration-200 shrink-0 ${
+                                                isOpen ? 'rotate-180' : ''
+                                            }`}
+                                        />
+                                    </button>
+                                    {isOpen && (
+                                        <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#FAF2CA]/80 leading-relaxed border-t border-[#0C3C60]/50 bg-[#04121F]/40">
+                                            {item.a}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
 
             {/* FOOTER */}
-            <footer className="relative z-10 border-t border-[#0C3C60]/50 bg-[#02070D] py-10 px-4 text-xs text-[#FAF2CA]/50">
-                <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                        <Image
-                            src="/logo-axistrace-light.svg"
-                            alt="AxisTrace"
-                            width={120}
-                            height={38}
-                            className="h-7 w-auto object-contain"
-                        />
-                        <span>•</span>
-                        <span>EUDR Regulation (EU) 2023/1115</span>
+            <footer className="relative z-10 border-t border-[#0C3C60]/50 bg-[#02070D] py-12 px-4 text-xs text-[#FAF2CA]/60">
+                <div className="max-w-6xl mx-auto">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/5">
+                        {/* Brand */}
+                        <div className="space-y-3">
+                            <Image
+                                src="/logo-axistrace-light.svg"
+                                alt="AxisTrace"
+                                width={120}
+                                height={38}
+                                className="h-7 w-auto object-contain"
+                            />
+                            <p className="text-[11px] text-[#FAF2CA]/55 leading-relaxed max-w-xs">
+                                {lang === 'es'
+                                    ? 'Infraestructura autoservicio de georreferenciación de primera milla en apoyo al Reglamento (UE) 2023/1115 (EUDR) y TRACES NT.'
+                                    : 'Self-service first-mile georeferencing infrastructure supporting EU Regulation 2023/1115 (EUDR) & TRACES NT.'}
+                            </p>
+                        </div>
+
+                        {/* Platform Links */}
+                        <div>
+                            <h3 className="text-[11px] font-black uppercase tracking-wider text-white mb-3">
+                                {lang === 'es' ? 'Plataforma' : 'Platform'}
+                            </h3>
+                            <ul className="space-y-2 text-[11px]">
+                                <li><a href="#plataforma" className="hover:text-[#83DF9C] transition-colors">{t.nav.solutions}</a></li>
+                                <li><a href="#alcance" className="hover:text-[#83DF9C] transition-colors">{t.nav.scope}</a></li>
+                                <li><a href="#planes" className="hover:text-[#83DF9C] transition-colors">{t.nav.pricing}</a></li>
+                                <li><a href="#faq" className="hover:text-[#83DF9C] transition-colors">{t.nav.faq}</a></li>
+                                <li><Link href="/terminal" className="text-[#83DF9C] hover:underline font-semibold">{t.nav.terminal}</Link></li>
+                            </ul>
+                        </div>
+
+                        {/* Legal & Support */}
+                        <div>
+                            <h3 className="text-[11px] font-black uppercase tracking-wider text-white mb-3">
+                                {lang === 'es' ? 'Legal & Soporte' : 'Legal & Support'}
+                            </h3>
+                            <ul className="space-y-2 text-[11px]">
+                                <li>
+                                    <Link href="/privacidad" className="hover:text-[#83DF9C] transition-colors underline underline-offset-2">
+                                        {lang === 'es' ? 'Tratamiento de Datos & Privacidad' : 'Data Privacy Policy'}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <a href="mailto:contacto@axistrace.app" className="hover:text-[#83DF9C] transition-colors">
+                                        contacto@axistrace.app
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
-                    <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-[11px] text-[#FAF2CA]/50">
-                        <Link href="/privacidad" className="hover:text-[#83DF9C] transition-colors underline underline-offset-2">
-                            {lang === 'es' ? 'Tratamiento de Datos & Privacidad' : 'Data Privacy Policy'}
-                        </Link>
-                        <span className="hidden sm:inline text-[#0C3C60]">•</span>
-                        <a href="mailto:contacto@axistrace.app" className="hover:text-[#83DF9C] transition-colors">
-                            contacto@axistrace.app
-                        </a>
-                        <span className="hidden sm:inline text-[#0C3C60]">•</span>
+
+                    {/* Bottom Copyright & Credit */}
+                    <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#FAF2CA]/50">
                         <span>© {new Date().getFullYear()} AxisTrace. {t.footer.rights}</span>
-                        <span className="hidden sm:inline text-[#0C3C60]">•</span>
                         <a 
                             href="https://mouselab.dev" 
                             target="_blank" 
                             rel="noopener noreferrer"
-                            className="text-[#FAF2CA]/70 hover:text-[#83DF9C] transition-colors font-medium flex items-center gap-1 group"
+                            className="text-[#FAF2CA]/60 hover:text-[#83DF9C] transition-colors font-medium flex items-center gap-1 group"
                         >
                             <span>{lang === 'es' ? 'Desarrollado por' : 'Developed by'}</span>
-                            <span className="font-bold text-white group-hover:text-[#83DF9C] underline underline-offset-4 decoration-[#83DF9C]/50 group-hover:decoration-[#83DF9C] transition-all">Mouselab</span>
+                            <span className="font-bold text-white/80 group-hover:text-[#83DF9C] transition-colors">Mouselab</span>
                         </a>
                     </div>
-                </div>
 
-                {/* Institutional Notice Disclaimer */}
-                <div className="max-w-6xl mx-auto mt-4 pt-4 border-t border-white/5 text-[10px] text-white/40 leading-relaxed text-center sm:text-left">
-                    <p>
-                        {lang === 'es'
-                            ? 'Aviso reglamentario e institucional: AxisTrace es una plataforma tecnológica de apoyo a la primera milla y validación previa de georreferenciación. No sustituye el registro ni los reportes oficiales emitidos por el Sistema de Información Cafetera (SICA / FNC) ni exime a los operadores comerciales de su obligación legal de debida diligencia según el Reglamento (UE) 2023/1115.'
-                            : 'Regulatory and Institutional Notice: AxisTrace is a first-mile technical pre-validation georeferencing infrastructure. It does not replace official institutional registries (such as SICA / FNC in Colombia) nor does it exempt commercial operators from their legal due diligence obligations under EU Regulation 2023/1115.'}
-                    </p>
+                    {/* Institutional Notice Disclaimer */}
+                    <div className="mt-4 pt-4 border-t border-white/5 text-[10px] text-white/40 leading-relaxed text-center sm:text-left">
+                        <p>
+                            {lang === 'es'
+                                ? 'Aviso reglamentario e institucional: AxisTrace es una plataforma tecnológica de apoyo a la primera milla y validación previa de georreferenciación. No sustituye el registro ni los reportes oficiales emitidos por el Sistema de Información Cafetera (SICA / FNC) ni exime a los operadores comerciales de su obligación legal de debida diligencia según el Reglamento (UE) 2023/1115.'
+                                : 'Regulatory and Institutional Notice: AxisTrace is a first-mile technical pre-validation georeferencing infrastructure. It does not replace official institutional registries (such as SICA / FNC in Colombia) nor does it exempt commercial operators from their legal due diligence obligations under EU Regulation 2023/1115.'}
+                        </p>
+                    </div>
                 </div>
             </footer>
 
-            {/* Floating WhatsApp Widget */}
-            <WhatsAppFloating lang={lang} />
+            {/* Asistente IA 24/7 (Soporte & Conversión) */}
+            <SupportAgentWidget
+                lang={lang}
+                onSelectPlan={(planKey) => {
+                    const selected = t.pricing.plans[planKey];
+                    openPaymentForPlan(selected.title, selected.price, selected.ref, 'card');
+                }}
+            />
 
-            {/* Modal de Pagos Nequi & Transferencias */}
+            {/* Modal de Checkout Autoservicio */}
             <PaymentModal
                 isOpen={paymentModalOpen}
                 onClose={() => setPaymentModalOpen(false)}

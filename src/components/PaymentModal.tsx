@@ -1,23 +1,25 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Copy, Check, Globe, ShieldCheck, ArrowRight } from 'lucide-react';
-import { WhatsAppIcon } from './WhatsAppFloating';
+import { X, CreditCard, Globe, ShieldCheck, ArrowRight, CheckCircle2, Mail, Lock, Building2, Compass } from 'lucide-react';
+import Link from 'next/link';
 
 export interface PlanPaymentInfo {
     title: string;
     priceUsd: string;
     priceCop: string;
+    checkoutUrl?: string;
 }
+
+export type PaymentTab = 'card' | 'pse' | 'bank' | 'nequi' | 'international';
 
 interface PaymentModalProps {
     isOpen: boolean;
     onClose: () => void;
     plan: PlanPaymentInfo | null;
     lang: 'en' | 'es';
-    defaultTab?: 'nequi' | 'bank' | 'international';
+    defaultTab?: PaymentTab;
 }
 
 /**
@@ -63,44 +65,39 @@ export function BancolombiaIcon({ className = "w-5 h-5" }: { className?: string 
     );
 }
 
-export default function PaymentModal({ isOpen, onClose, plan, lang, defaultTab = 'nequi' }: PaymentModalProps) {
-    const [copiedNequi, setCopiedNequi] = useState(false);
-    const [copiedBank, setCopiedBank] = useState(false);
-    const [activeTab, setActiveTab] = useState<'nequi' | 'bank' | 'international'>(defaultTab);
+function normalizeTab(tab?: PaymentTab): 'card' | 'pse' | 'bank' {
+    if (tab === 'pse' || tab === 'nequi') return 'pse';
+    if (tab === 'bank') return 'bank';
+    return 'card';
+}
 
-    // Sync tab when opening
+export default function PaymentModal({ isOpen, onClose, plan, lang, defaultTab = 'card' }: PaymentModalProps) {
+    const [activeTab, setActiveTab] = useState<'card' | 'pse' | 'bank'>(normalizeTab(defaultTab));
+    const [email, setEmail] = useState('');
+    const [checkoutNotice, setCheckoutNotice] = useState(false);
+
     useEffect(() => {
-        if (isOpen && defaultTab) {
-            setActiveTab(defaultTab);
+        if (isOpen) {
+            setActiveTab(normalizeTab(defaultTab));
+            setCheckoutNotice(false);
         }
     }, [isOpen, defaultTab]);
 
-    const nequiNumber = '3013970002';
-    const formattedNequi = '301 397 0002';
-
-    const bancolombiaAccount = '70890888702';
-    const formattedBancolombia = '7089 0888702';
-
-    const handleCopyNequi = () => {
-        navigator.clipboard.writeText(nequiNumber);
-        setCopiedNequi(true);
-        setTimeout(() => setCopiedNequi(false), 2500);
-    };
-
-    const handleCopyBank = () => {
-        navigator.clipboard.writeText(bancolombiaAccount);
-        setCopiedBank(true);
-        setTimeout(() => setCopiedBank(false), 2500);
-    };
-
-    const planName = plan?.title || (lang === 'es' ? 'Pase de Caminata Digital' : 'Digital Walk Pass');
+    const planName = plan?.title || (lang === 'es' ? 'Pase Caminata Digital' : 'Digital Walk Pass');
     const priceText = plan ? `${plan.priceUsd} (${plan.priceCop})` : '$25 USD (~ 100.000 COP)';
+    const externalCheckoutUrl = plan?.checkoutUrl || process.env.NEXT_PUBLIC_CHECKOUT_URL || '';
 
-    const waMessage = lang === 'es'
-        ? `Hola, realicé/deseo realizar el pago para: *${planName}* por un valor de *${priceText}*. Adjunto datos para activación del lote en AxisTRACE.`
-        : `Hello, I made/wish to make the payment for: *${planName}* valued at *${priceText}*. Attached details for parcel activation in AxisTRACE.`;
-
-    const waUrl = `https://wa.me/573013970002?text=${encodeURIComponent(waMessage)}`;
+    const handleSelfServiceCheckout = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (externalCheckoutUrl) {
+            const url = email
+                ? `${externalCheckoutUrl}${externalCheckoutUrl.includes('?') ? '&' : '?'}prefilled_email=${encodeURIComponent(email)}`
+                : externalCheckoutUrl;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            return;
+        }
+        setCheckoutNotice(true);
+    };
 
     return (
         <AnimatePresence>
@@ -127,7 +124,7 @@ export default function PaymentModal({ isOpen, onClose, plan, lang, defaultTab =
                         <button
                             onClick={onClose}
                             className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/70 hover:text-white transition-all"
-                            aria-label="Cerrar modal"
+                            aria-label={lang === 'es' ? 'Cerrar modal' : 'Close modal'}
                         >
                             <X className="w-5 h-5" />
                         </button>
@@ -135,215 +132,215 @@ export default function PaymentModal({ isOpen, onClose, plan, lang, defaultTab =
                         {/* Modal Header */}
                         <div className="mb-6">
                             <span className="px-3 py-1 rounded-full bg-[#83DF9C]/15 border border-[#83DF9C]/30 text-[#83DF9C] text-[10px] font-black uppercase tracking-wider">
-                                {lang === 'es' ? 'Activación Inmediata de Predio' : 'Immediate Parcel Activation'}
+                                {lang === 'es' ? 'Autoservicio • Activación Instantánea' : 'Self-Service • Instant Activation'}
                             </span>
                             <h3 className="text-xl sm:text-2xl font-black text-white mt-2">
-                                {lang === 'es' ? 'Transferencias & Nequi' : 'Bank Transfers & Nequi'}
+                                {planName}
                             </h3>
-                            <p className="text-xs text-[#FAF2CA]/70 mt-1">
-                                {lang === 'es'
-                                    ? `Plan a pagar: ${planName} • ${priceText}`
-                                    : `Plan to pay: ${planName} • ${priceText}`}
+                            <p className="text-xs text-[#FAF2CA]/80 mt-1 font-semibold">
+                                {priceText}
                             </p>
                         </div>
 
-                        {/* Payment Tabs con Logos en Un Solo Tono */}
+                        {/* Payment Method Tabs */}
                         <div className="grid grid-cols-3 gap-1 p-1 bg-[#040E17] border border-[#0C3C60] rounded-2xl mb-6 text-xs font-bold">
                             <button
-                                onClick={() => setActiveTab('nequi')}
-                                className={`py-2 px-3 rounded-xl transition-all flex items-center justify-center ${
-                                    activeTab === 'nequi'
+                                type="button"
+                                onClick={() => { setActiveTab('card'); setCheckoutNotice(false); }}
+                                className={`py-2.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+                                    activeTab === 'card'
                                         ? 'bg-[#0E5A36] text-[#83DF9C] border border-[#83DF9C]/50 shadow-lg'
                                         : 'text-[#FAF2CA]/60 hover:text-white'
                                 }`}
-                                title="Nequi"
                             >
-                                <Image src="/images/nequi-emerald.png" alt="Nequi" width={65} height={20} className="h-4 w-auto object-contain" />
+                                <CreditCard className="w-3.5 h-3.5" />
+                                <span>{lang === 'es' ? 'Tarjeta' : 'Card'}</span>
                             </button>
                             <button
-                                onClick={() => setActiveTab('bank')}
-                                className={`py-2 px-3 rounded-xl transition-all flex items-center justify-center ${
-                                    activeTab === 'bank'
-                                        ? 'bg-[#0E5A36] text-[#83DF9C] border border-[#83DF9C]/50 shadow-lg'
-                                        : 'text-[#FAF2CA]/60 hover:text-white'
-                                }`}
-                                title="Bancolombia"
-                            >
-                                <Image src="/images/bancolombia-emerald.png" alt="Bancolombia" width={90} height={20} className="h-4 w-auto object-contain" />
-                            </button>
-                            <button
-                                onClick={() => setActiveTab('international')}
-                                className={`py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-2 ${
-                                    activeTab === 'international'
+                                type="button"
+                                onClick={() => { setActiveTab('pse'); setCheckoutNotice(false); }}
+                                className={`py-2.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+                                    activeTab === 'pse'
                                         ? 'bg-[#0E5A36] text-[#83DF9C] border border-[#83DF9C]/50 shadow-lg'
                                         : 'text-[#FAF2CA]/60 hover:text-white'
                                 }`}
                             >
                                 <Globe className="w-3.5 h-3.5" />
-                                <span>{lang === 'es' ? 'Internacional' : 'Intl USD'}</span>
+                                <span>{lang === 'es' ? 'PSE / Local' : 'Local / PSE'}</span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => { setActiveTab('bank'); setCheckoutNotice(false); }}
+                                className={`py-2.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
+                                    activeTab === 'bank'
+                                        ? 'bg-[#0E5A36] text-[#83DF9C] border border-[#83DF9C]/50 shadow-lg'
+                                        : 'text-[#FAF2CA]/60 hover:text-white'
+                                }`}
+                            >
+                                <Building2 className="w-3.5 h-3.5" />
+                                <span>{lang === 'es' ? 'Empresa' : 'Corporate'}</span>
                             </button>
                         </div>
 
-                        {/* Tab Content: NEQUI (Un Solo Tono) */}
-                        {activeTab === 'nequi' && (
-                            <div className="p-5 rounded-2xl bg-gradient-to-br from-[#082840]/90 to-[#04131d]/95 border border-[#83DF9C]/40 mb-6">
-                                <div className="flex items-center justify-between mb-3">
-                                    <div className="flex items-center gap-3">
-                                        <div className="h-8 px-2.5 rounded-lg bg-[#0E5A36] border border-[#83DF9C]/50 flex items-center justify-center shadow">
-                                            <Image src="/images/nequi-white.png" alt="Nequi" width={60} height={20} className="h-4 w-auto object-contain" />
-                                        </div>
+                        <form onSubmit={handleSelfServiceCheckout} className="space-y-4">
+                            {/* Tab Content: CARD */}
+                            {activeTab === 'card' && (
+                                <div className="p-5 rounded-2xl bg-gradient-to-br from-[#082840]/90 to-[#04131d]/95 border border-[#83DF9C]/40 space-y-4">
+                                    <div className="flex items-center justify-between">
                                         <div>
-                                            <div className="text-sm font-black text-white">Nequi / Transfiya Colombia</div>
-                                            <div className="text-[10px] text-white/60">Acepta transferencias desde cualquier banco vía Transfiya</div>
+                                            <div className="text-sm font-black text-white">
+                                                {lang === 'es' ? 'Pago Automático con Tarjeta' : 'Automated Card Checkout'}
+                                            </div>
+                                            <div className="text-[11px] text-white/60">
+                                                Visa • Mastercard • Amex • Apple Pay / Google Pay
+                                            </div>
                                         </div>
+                                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#83DF9C]/15 text-[#83DF9C] border border-[#83DF9C]/30">
+                                            {lang === 'es' ? 'Inmediato' : 'Instant'}
+                                        </span>
                                     </div>
-                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#83DF9C]/15 text-[#83DF9C] border border-[#83DF9C]/30">
-                                        Sin comisión
-                                    </span>
-                                </div>
 
-                                <div className="mt-4 p-3.5 rounded-xl bg-black/50 border border-white/10 flex items-center justify-between">
                                     <div>
-                                        <div className="text-[10px] font-bold uppercase tracking-wider text-white/50">
-                                            {lang === 'es' ? 'Número de Celular Nequi' : 'Nequi Mobile Number'}
-                                        </div>
-                                        <div className="text-xl sm:text-2xl font-mono font-black text-[#83DF9C] tracking-wider mt-0.5">
-                                            {formattedNequi}
+                                        <label htmlFor="checkout-email" className="block text-[11px] font-bold text-[#FAF2CA]/80 mb-1.5">
+                                            {lang === 'es' ? 'Correo para recibir factura y enlace de acceso' : 'Email for receipt & instant access link'}
+                                        </label>
+                                        <div className="relative">
+                                            <Mail className="w-4 h-4 text-[#83DF9C]/70 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                            <input
+                                                id="checkout-email"
+                                                type="email"
+                                                required
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                                placeholder={lang === 'es' ? 'equipo@exportadora.com' : 'team@exporter.com'}
+                                                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/50 border border-[#0C3C60] focus:border-[#83DF9C] outline-none text-xs text-white placeholder:text-white/30"
+                                            />
                                         </div>
                                     </div>
-                                    <button
-                                        onClick={handleCopyNequi}
-                                        className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0E5A36] hover:bg-[#0A4529] text-white text-xs font-bold transition-all shadow border border-[#83DF9C]/40"
-                                    >
-                                        {copiedNequi ? <Check className="w-3.5 h-3.5 text-[#83DF9C]" /> : <Copy className="w-3.5 h-3.5 text-[#83DF9C]" />}
-                                        <span>{copiedNequi ? (lang === 'es' ? '¡Copiado!' : 'Copied!') : (lang === 'es' ? 'Copiar' : 'Copy')}</span>
-                                    </button>
-                                </div>
 
-                                <div className="mt-4 space-y-1.5 text-[11px] text-[#FAF2CA]/80">
-                                    <div className="flex items-center gap-1.5">
-                                        <span className="w-4 h-4 rounded-full bg-[#83DF9C]/20 text-[#83DF9C] flex items-center justify-center text-[10px] font-bold">1</span>
-                                        <span>{lang === 'es' ? 'Abre tu app Nequi o tu banco habitual (Transfiya).' : 'Open your Nequi app or any bank with Transfiya.'}</span>
-                                    </div>
-                                    <div className="flex items-center gap-1.5">
-                                        <span className="w-4 h-4 rounded-full bg-[#83DF9C]/20 text-[#83DF9C] flex items-center justify-center text-[10px] font-bold">2</span>
-                                        <span>{lang === 'es' ? `Envía el valor exacto: ${priceText}.` : `Transfer exact amount: ${priceText}.`}</span>
-                                    </div>
-                                    <div className="flex items-center gap-1.5">
-                                        <span className="w-4 h-4 rounded-full bg-[#83DF9C]/20 text-[#83DF9C] flex items-center justify-center text-[10px] font-bold">3</span>
-                                        <span>{lang === 'es' ? 'Envía el comprobante al WhatsApp para activación inmediata.' : 'Send screenshot via WhatsApp for instant activation.'}</span>
-                                    </div>
+                                    <ul className="space-y-1.5 text-[11px] text-[#FAF2CA]/80">
+                                        <li className="flex items-center gap-2">
+                                            <CheckCircle2 className="w-3.5 h-3.5 text-[#83DF9C] shrink-0" />
+                                            <span>{lang === 'es' ? 'Desbloqueo inmediato de GeoJSON RFC 7946 y PDF QR' : 'Instant unlock of RFC 7946 GeoJSON & PDF QR'}</span>
+                                        </li>
+                                        <li className="flex items-center gap-2">
+                                            <CheckCircle2 className="w-3.5 h-3.5 text-[#83DF9C] shrink-0" />
+                                            <span>{lang === 'es' ? 'Sin reuniones, sin contratos ni esperas manuales' : 'Zero meetings, contracts, or manual approvals'}</span>
+                                        </li>
+                                    </ul>
                                 </div>
-                            </div>
-                        )}
+                            )}
 
-                        {/* Tab Content: BANCOLOMBIA (Un Solo Tono & Cuenta de Ahorros) */}
-                        {activeTab === 'bank' && (
-                            <div className="p-5 rounded-2xl bg-gradient-to-br from-[#082840]/90 to-[#04131d]/95 border border-[#83DF9C]/40 mb-6">
-                                <div className="flex items-center justify-between mb-3">
-                                    <div className="flex items-center gap-3">
-                                        <div className="h-8 px-2.5 rounded-lg bg-[#0E5A36] border border-[#83DF9C]/50 flex items-center justify-center shadow">
-                                            <Image src="/images/bancolombia-white.png" alt="Bancolombia" width={80} height={20} className="h-4 w-auto object-contain" />
-                                        </div>
+                            {/* Tab Content: PSE / LOCAL */}
+                            {activeTab === 'pse' && (
+                                <div className="p-5 rounded-2xl bg-gradient-to-br from-[#082840]/90 to-[#04131d]/95 border border-[#83DF9C]/40 space-y-4">
+                                    <div className="flex items-center justify-between">
                                         <div>
-                                            <div className="text-sm font-black text-white">Bancolombia • Cuenta de Ahorros</div>
-                                            <div className="text-[10px] text-white/60">Transferencia Directa Bancolombia / Red ACH</div>
+                                            <div className="text-sm font-black text-white">
+                                                {lang === 'es' ? 'PSE / Nequi / Débito Local (CO & Latam)' : 'PSE / Local Instant Bank Rails'}
+                                            </div>
+                                            <div className="text-[11px] text-white/60">
+                                                {lang === 'es' ? 'Procesado automáticamente vía pasarela Wompi / Mercado Pago' : 'Automated checkout via Wompi / Mercado Pago'}
+                                            </div>
                                         </div>
+                                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#83DF9C]/15 text-[#83DF9C] border border-[#83DF9C]/30">
+                                            COP / USD
+                                        </span>
                                     </div>
-                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#83DF9C]/15 text-[#83DF9C] border border-[#83DF9C]/30">
-                                        Ahorros
-                                    </span>
-                                </div>
 
-                                {/* Bloque de Copiado de Cuenta */}
-                                <div className="mt-4 p-3.5 rounded-xl bg-black/50 border border-white/10 flex items-center justify-between">
                                     <div>
-                                        <div className="text-[10px] font-bold uppercase tracking-wider text-white/50">
-                                            {lang === 'es' ? 'Número de Cuenta de Ahorros' : 'Savings Account Number'}
-                                        </div>
-                                        <div className="text-xl sm:text-2xl font-mono font-black text-[#83DF9C] tracking-wider mt-0.5">
-                                            {formattedBancolombia}
-                                        </div>
-                                    </div>
-                                    <button
-                                        onClick={handleCopyBank}
-                                        className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0E5A36] hover:bg-[#0A4529] text-white text-xs font-bold transition-all shadow border border-[#83DF9C]/40"
-                                    >
-                                        {copiedBank ? <Check className="w-3.5 h-3.5 text-[#83DF9C]" /> : <Copy className="w-3.5 h-3.5 text-[#83DF9C]" />}
-                                        <span>{copiedBank ? (lang === 'es' ? '¡Copiado!' : 'Copied!') : (lang === 'es' ? 'Copiar' : 'Copy')}</span>
-                                    </button>
-                                </div>
-
-                                <div className="mt-4 p-3 rounded-xl bg-black/30 border border-white/10 space-y-1.5 text-xs">
-                                    <div className="flex justify-between items-center py-0.5">
-                                        <span className="text-[#FAF2CA]/60">{lang === 'es' ? 'Banco:' : 'Bank:'}</span>
-                                        <span className="font-bold text-white">Bancolombia</span>
-                                    </div>
-                                    <div className="flex justify-between items-center py-0.5">
-                                        <span className="text-[#FAF2CA]/60">{lang === 'es' ? 'Tipo de Cuenta:' : 'Account Type:'}</span>
-                                        <span className="font-bold text-white">{lang === 'es' ? 'Cuenta de Ahorros' : 'Savings Account'}</span>
-                                    </div>
-                                    <div className="flex justify-between items-center py-0.5">
-                                        <span className="text-[#FAF2CA]/60">{lang === 'es' ? 'Número de Cuenta:' : 'Account Number:'}</span>
-                                        <span className="font-mono font-bold text-[#83DF9C]">7089 0888702</span>
-                                    </div>
-                                    <div className="flex justify-between items-center py-0.5">
-                                        <span className="text-[#FAF2CA]/60">{lang === 'es' ? 'Confirmación / Factura:' : 'Invoice & Support:'}</span>
-                                        <span className="font-mono font-bold text-white">WhatsApp: 301 397 0002</span>
-                                    </div>
-                                </div>
-
-                                <p className="text-[11px] text-[#FAF2CA]/70 mt-3">
-                                    {lang === 'es'
-                                        ? 'Para pagos empresariales, cooperativas o facturación electrónica con RUT, adjunta el soporte de transferencia por WhatsApp.'
-                                        : 'For corporate payments, cooperatives or official electronic invoicing, attach your transfer receipt via WhatsApp.'}
-                                </p>
-                            </div>
-                        )}
-
-                        {/* Tab Content: INTERNATIONAL */}
-                        {activeTab === 'international' && (
-                            <div className="p-5 rounded-2xl bg-[#082840]/80 border border-[#0C3C60] mb-6">
-                                <div className="flex items-center justify-between mb-3">
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-8 h-8 rounded-lg bg-[#0C3C60] flex items-center justify-center text-white font-black text-xs">
-                                            $
-                                        </div>
-                                        <div>
-                                            <div className="text-sm font-black text-white">International Wire / Card (USD)</div>
-                                            <div className="text-[10px] text-[#FAF2CA]/60">Credit Card, Wise & SWIFT Clearance</div>
+                                        <label htmlFor="pse-email" className="block text-[11px] font-bold text-[#FAF2CA]/80 mb-1.5">
+                                            {lang === 'es' ? 'Correo de facturación y activación' : 'Billing & activation email'}
+                                        </label>
+                                        <div className="relative">
+                                            <Mail className="w-4 h-4 text-[#83DF9C]/70 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                            <input
+                                                id="pse-email"
+                                                type="email"
+                                                required
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                                placeholder={lang === 'es' ? 'pagos@cooperativa.com' : 'billing@cooperative.com'}
+                                                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/50 border border-[#0C3C60] focus:border-[#83DF9C] outline-none text-xs text-white placeholder:text-white/30"
+                                            />
                                         </div>
                                     </div>
                                 </div>
+                            )}
 
-                                <div className="p-3.5 rounded-xl bg-black/40 border border-white/10 text-xs text-[#FAF2CA]/80 space-y-2">
-                                    <p>
+                            {/* Tab Content: CORPORATE / INVOICE */}
+                            {activeTab === 'bank' && (
+                                <div className="p-5 rounded-2xl bg-[#082840]/80 border border-[#0C3C60] space-y-3">
+                                    <div className="text-sm font-black text-white">
+                                        {lang === 'es' ? 'Facturación Corporativa / SWIFT' : 'Corporate Invoicing / SWIFT'}
+                                    </div>
+                                    <p className="text-xs text-[#FAF2CA]/80 leading-relaxed">
                                         {lang === 'es'
-                                            ? 'Para clientes en Europa, Norteamérica o pagos en dólares (USD), facilitamos enlace de pago con tarjeta de crédito o cuenta Wise/SWIFT internacional.'
-                                            : 'For customers in Europe, North America, or overseas cooperatives, we provide direct credit card checkout links and international Wise/SWIFT bank details.'}
+                                            ? 'Para compras de Bolsa Corporativa (100+ predios) que requieran factura electrónica con RUT o transferencia internacional, ingresa tu correo para generar la orden automática o paga directo con tarjeta corporativa.'
+                                            : 'For Corporate Bulk Packs (100+ lots) requiring an official tax invoice or international wire, enter your email to generate an automated order or pay directly with a corporate card.'}
                                     </p>
+                                    <div>
+                                        <label htmlFor="corp-email" className="block text-[11px] font-bold text-[#FAF2CA]/80 mb-1.5">
+                                            {lang === 'es' ? 'Correo corporativo para orden y factura' : 'Corporate email for order & invoice'}
+                                        </label>
+                                        <div className="relative">
+                                            <Mail className="w-4 h-4 text-[#83DF9C]/70 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                            <input
+                                                id="corp-email"
+                                                type="email"
+                                                required
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                                placeholder={lang === 'es' ? 'compras@exportadora.com' : 'procurement@exporter.com'}
+                                                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/50 border border-[#0C3C60] focus:border-[#83DF9C] outline-none text-xs text-white placeholder:text-white/30"
+                                            />
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        )}
+                            )}
 
-                        {/* Action WhatsApp Button */}
-                        <a
-                            href={waUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full py-4 px-6 rounded-2xl bg-white hover:bg-[#FAF2CA] text-[#040E17] font-black text-sm shadow-xl shadow-white/10 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 border border-white/30"
-                        >
-                            <WhatsAppIcon className="w-5 h-5 fill-current text-[#040E17]" />
-                            <span>{lang === 'es' ? 'Enviar Comprobante por WhatsApp' : 'Send Receipt on WhatsApp'}</span>
-                            <ArrowRight className="w-4 h-4 text-[#040E17]" />
-                        </a>
+                            {checkoutNotice && (
+                                <div className="p-3.5 rounded-xl bg-[#0E5A36]/40 border border-[#83DF9C]/50 text-xs text-[#FAF2CA] space-y-2">
+                                    <div className="font-bold text-[#83DF9C]">
+                                        {lang === 'es'
+                                            ? 'Solicitud de activación registrada'
+                                            : 'Activation request recorded'}
+                                    </div>
+                                    <p className="text-[11px] text-[#FAF2CA]/80">
+                                        {lang === 'es'
+                                            ? `Preparamos el acceso para ${email || 'tu correo'} (${planName}). Mientras se completa la confirmación, puedes probar la captura gratuita en la Terminal.`
+                                            : `Access prepared for ${email || 'your email'} (${planName}). While confirmation completes, you can test free parcel capture in the Terminal.`}
+                                    </p>
+                                    <Link
+                                        href="/terminal"
+                                        onClick={onClose}
+                                        className="inline-flex items-center gap-1.5 text-[11px] font-black text-[#83DF9C] underline underline-offset-2"
+                                    >
+                                        <Compass className="w-3.5 h-3.5" />
+                                        <span>{lang === 'es' ? 'Ir a probar gratis en la Terminal' : 'Try free in Field Terminal'}</span>
+                                    </Link>
+                                </div>
+                            )}
 
-                        <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-[#FAF2CA]/50 font-medium text-center">
+                            {/* Primary Self-Service Submit Button */}
+                            <button
+                                type="submit"
+                                className="w-full py-4 px-6 rounded-2xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-[#040E17] font-black text-sm shadow-xl shadow-[#83DF9C]/20 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+                            >
+                                <Lock className="w-4 h-4 text-[#040E17]" />
+                                <span>
+                                    {lang === 'es' ? 'Continuar al Pago Seguro' : 'Proceed to Secure Checkout'}
+                                </span>
+                                <ArrowRight className="w-4 h-4 text-[#040E17]" />
+                            </button>
+                        </form>
+
+                        <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-[#FAF2CA]/55 font-medium text-center">
                             <ShieldCheck className="w-3.5 h-3.5 text-[#83DF9C]" />
                             <span>
                                 {lang === 'es'
-                                    ? 'Activación garantizada con soporte directo al WhatsApp +57 301 397 0002'
-                                    : 'Guaranteed activation with direct support at WhatsApp +57 301 397 0002'}
+                                    ? 'Pago encriptado 100% autoservicio • Acceso inmediato tras confirmación'
+                                    : '100% self-service encrypted checkout • Instant access upon confirmation'}
                             </span>
                         </div>
                     </motion.div>

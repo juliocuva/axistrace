@@ -10,19 +10,30 @@ export const translations = {
             scope: "Agri Scope",
             solutions: "Platform",
             pricing: "Plans & Pricing",
-            terminal: "Launch Terminal",
-            whatsapp: "WhatsApp"
+            faq: "FAQ",
+            terminal: "Launch Terminal"
         },
         hero: {
             badge: "EUDR (EU) 2023/1115 Due Diligence Support",
-            rating: "High-Precision First-Mile Georeferencing",
-            title1: "First-Mile",
-            title2: "Georeferencing.",
-            title3: "Proven Results.",
-            description: "Support your export due diligence for European markets. Capture parcel perimeter polygons offline in the field and generate GeoJSON dossiers with digital security seals (UID).",
-            ctaPrimary: "Start Free Field Walk",
-            ctaSecondary: "Explore Pricing Plans",
-            perks: ["Zero App Store downloads required", "Operates directly on any smartphone"],
+            rating: "100% Self-Service • Zero Meetings",
+            title1: "EUDR Polygons",
+            title2: "Without Field Friction.",
+            title3: "Ready for TRACES NT.",
+            description: "Producers walk the perimeter offline for free with zero app downloads. Exporters and co-ops test 1 plot free in the terminal and unlock RFC 7946 GeoJSON + PDF QR dossiers instantly by card.",
+            ctaPrimary: "Try Free in Terminal",
+            ctaSecondary: "View Plans ($10–$650)",
+            perks: ["1 free test plot • Zero meetings", "Producer walks free • Instant card unlock"],
+            demo: {
+                badge: "90s Walkthrough",
+                title: "See How AxisTrace Works",
+                subtitle: "From offline smartphone perimeter walk to TRACES NT-ready GeoJSON & PDF dossier.",
+                steps: [
+                    "1. Producer opens PWA link offline ($0 cost)",
+                    "2. IMU noise filter + GFW 30M post-2020 check",
+                    "3. Unlock RFC 7946 GeoJSON + PDF QR by card"
+                ],
+                cta: "Test Live Terminal Now"
+            },
             telemetry: {
                 title: "Live GNSS Farm Telemetry",
                 status: "Live",
@@ -31,10 +42,10 @@ export const translations = {
                 deforestation: "Deforestation Check:",
                 deforestationVal: "Zero post-2020",
                 crypto: "Security Code:",
-                cryptoVal: "DIGITAL SEAL"
+                cryptoVal: "SHA-256 UID"
             },
             bottom: {
-                selfService: "Field Self-Service on Smartphone",
+                selfService: "100% Self-Service Web PWA",
                 resolution: "Global Forest Watch (GFW 30M) Baseline Check",
                 standard: "IETF RFC 7946 GeoJSON Standard"
             }
@@ -70,7 +81,7 @@ export const translations = {
                     tag: "Large Acreage Holdings",
                     badge: "Oil Palm",
                     title: "Oil Palm Plantations",
-                    desc: "High-throughput topological boundary verification for commercial oil palm blocks. Scales seamlessly from the 6th hectare upward at $3 USD/ha, verifying that fresh fruit bunches originate from documented pre-2020 production areas.",
+                    desc: "High-throughput topological boundary verification for commercial oil palm blocks. Scales seamlessly from the 6th hectare upward at $3 USD/ha, supporting due diligence that production areas align with pre-2020 forest baselines.",
                     pills: ["Scalable >100 ha", "Satellite Forest Baseline", "Mill Traceability"]
                 },
                 cattle: {
@@ -85,11 +96,9 @@ export const translations = {
                     node: "58",
                     badge: "Geoclosure Vertex #58 • Verified Polygon",
                     question: "Which Agricultural Supply Chain Do You Need to Georeference for Europe?",
-                    desc: "Whether you produce coffee, cocoa, palm, rubber, timber, soy, or livestock, AxisTrace provides the first-mile georeferencing dossier required to support your export due diligence.",
-                    ctaPrimary: "Launch Field Walk on Smartphone",
-                    ctaSecondary: "Talk via WhatsApp (+57 301 397 0002)",
-                    ctaSecondaryText: "Chat on WhatsApp",
-                    ctaSecondaryHref: "https://wa.me/573013970002?text=Hello%2C%20I%20would%20like%20advisory%20on%20EUDR%20georeferencing%20for%20my%20crop."
+                    desc: "Whether you export or source coffee, cocoa, palm, rubber, timber, soy, or livestock, AxisTrace gives your field teams a zero-install offline PWA so you receive standardized EUDR perimeters without meetings.",
+                    ctaPrimary: "Try Free in Terminal",
+                    ctaSecondaryText: "View Plans & Pricing"
                 }
             }
         },
@@ -120,9 +129,9 @@ export const translations = {
             ]
         },
         pricing: {
-            tag: "100% Self-Service (SaaS)",
-            title: "Transparent Per-Lot Pricing",
-            subtitle: "You or your field technicians survey parcels using your own smartphones. Pay strictly per processed lot—no recurring lock-in fees.",
+            tag: "100% Self-Service • Zero Meetings",
+            title: "Transparent Self-Service Plans",
+            subtitle: "Test 1 parcel free in the terminal. Unlock standardized RFC 7946 GeoJSON & PDF downloads instantly by card—no calls or contracts.",
             plans: {
                 audit: {
                     badge: "No walk needed",
@@ -139,20 +148,20 @@ export const translations = {
                     cta: "Check Coordinates"
                 },
                 walk: {
-                    popular: "Most Popular on Farm",
+                    popular: "Instant Self-Service",
                     badge: "1 to 5 Hectares",
                     title: "Digital Walk Pass",
-                    subtitle: "On-site self-service mapping with the operator's phone.",
+                    subtitle: "On-site self-service mapping with instant card unlock.",
                     price: "$25",
                     unit: "USD / base lot",
-                    ref: "~ 100,000 COP",
+                    ref: "~ 100,000 COP • Instant card unlock",
                     features: [
                         "Pocket mode with inertial telemetry to mitigate tampering",
                         "Global Forest Watch (GFW) post-2020 screening",
                         "A4 Cartographic PDF report with QR",
                         "RFC 7946 GeoJSON with Integrity Identifier (UID)"
                     ],
-                    cta: "Start Field Walk"
+                    cta: "Try Free in Terminal"
                 },
                 corporate: {
                     badge: "Up to 100 Lots",
@@ -166,8 +175,7 @@ export const translations = {
                         "Centralized dashboard for member lots",
                         "Bulk batch export in RFC 7946 format"
                     ],
-                    cta: "Order via WhatsApp",
-                    ctaHref: "https://wa.me/573013970002?text=Hello%2C%20I%20am%20interested%20in%20the%20Corporate%20Bulk%20Pack%20(100%20lots)%20for%20AxisTRACE."
+                    cta: "Buy 100-Lot Pack"
                 }
             },
             addons: {
@@ -184,11 +192,46 @@ export const translations = {
                 }
             }
         },
+        faq: {
+            tag: "Knowledge Base & Answers",
+            title: "Frequently Asked Questions",
+            subtitle: "Direct technical answers regarding EUDR compliance, formats, and field operations.",
+            items: [
+                {
+                    q: "What is AxisTrace and how does it support EUDR compliance?",
+                    a: "AxisTrace is a first-mile digital georeferencing and satellite deforestation screening infrastructure designed for agricultural producers, cooperatives, and exporters. It enables field mapping via mobile smartphones to generate RFC 7946 GeoJSON files and cartographic PDF dossiers required for Due Diligence Statements under European Union Deforestation Regulation (EU) 2023/1115 (EUDR)."
+                },
+                {
+                    q: "Does AxisTrace issue an official EUDR certificate?",
+                    a: "No. Under Regulation (EU) 2023/1115, only competent authorities and European operators holding due diligence responsibility can submit Due Diligence Statements in TRACES NT. AxisTrace provides the primary technical evidence: verified perimeter polygons, satellite deforestation baseline screenings, and tamper-evident SHA-256 integrity seals (UID) that support compliance."
+                },
+                {
+                    q: "What polygon standard is generated for TRACES NT?",
+                    a: "AxisTrace generates geographic files in strict compliance with the IETF RFC 7946 GeoJSON standard in WGS84 CRS84 coordinates ([longitude, latitude] order) with closed linear rings (where the first and last vertex are identical). This geometry is directly consumable by the European Commission's TRACES NT customs platform."
+                },
+                {
+                    q: "Do producers need to download an app from Google Play or App Store?",
+                    a: "No. AxisTrace operates as a 100% web-based Progressive Web App (PWA) inside any standard mobile browser (Chrome, Safari, Firefox). It utilizes native device GNSS hardware and runs offline in remote rural fields without requiring any store installation."
+                },
+                {
+                    q: "How is the December 31, 2020 deforestation cutoff date verified?",
+                    a: "The captured polygon is screened against Global Forest Watch (GFW 30M) and Copernicus satellite tree cover loss layers. The platform checks whether any forest canopy loss took place after the strict EUDR cutoff date of December 31, 2020. If deforestation is detected, it is flagged in the report; otherwise, it is validated against the pre-2020 baseline."
+                },
+                {
+                    q: "How does the digital walk work under dense canopy without mobile signal?",
+                    a: "AxisTrace features an offline-first architecture. When field technicians walk the parcel perimeter under dense tree cover (coffee or cocoa shade), native GNSS coordinates and inertial telemetry (IMU) are buffered locally. Once the device reconnects to Wi-Fi or cellular network, the data syncs to generate the final GeoJSON and PDF dossier."
+                },
+                {
+                    q: "What are the pricing plans and payment options?",
+                    a: "100% self-service with zero meetings or mandatory monthly lock-ins: Satellite Check ($10 USD / plot), Digital Walk Pass ($25 USD / base plot 1–5 ha), and Corporate Bulk Pack ($650 USD / 100 plots, ~$6.50/plot). Instant automated checkout via credit/debit card, PSE, and local/international payment rails."
+                }
+            ]
+        },
         finalCta: {
             title: "Start Georeferencing Today",
-            subtitle: "100% Field self-service on your smartphone. Zero mandatory monthly subscriptions.",
+            subtitle: "100% self-service on your smartphone. Try it in the terminal and unlock your deliverables instantly.",
             button: "Launch Field Terminal Now",
-            whatsappButton: "Chat on WhatsApp (+57 301 397 0002)"
+            secondaryButton: "View Plans & Pricing"
         },
         footer: {
             rights: "All rights reserved. Designed for Global Agricultural First-Mile Traceability."
@@ -203,19 +246,30 @@ export const translations = {
             scope: "Alcance Agro",
             solutions: "Plataforma",
             pricing: "Planes & Precios",
-            terminal: "Abrir Terminal",
-            whatsapp: "WhatsApp"
+            faq: "Preguntas Frecuentes",
+            terminal: "Abrir Terminal"
         },
         hero: {
             badge: "Apoyo para Debida Diligencia EUDR 2023/1115",
-            rating: "Georreferenciación de Alta Precisión en Primera Milla",
-            title1: "Georreferenciación",
-            title2: "de Primera Milla.",
-            title3: "Resultados Comprobados.",
-            description: "Apoya la debida diligencia de exportación hacia la Unión Europea. Captura polígonos perimetrales sin conexión en finca y genera informes GeoJSON con sellos digitales de seguridad (UID).",
-            ctaPrimary: "Iniciar Caminata Gratis",
-            ctaSecondary: "Estructura de Planes",
-            perks: ["Sin descargas de app", "Funciona con tu propio smartphone"],
+            rating: "100% Autoservicio • Cero Reuniones",
+            title1: "Polígonos EUDR",
+            title2: "Sin Fricción en Campo.",
+            title3: "Listos para TRACES NT.",
+            description: "El productor camina el lindero sin conexión y sin pagar ni instalar apps. Exportadores y cooperativas prueban 1 predio gratis en la terminal y desbloquean GeoJSON RFC 7946 + PDF con QR al instante con tarjeta.",
+            ctaPrimary: "Probar Gratis en Terminal",
+            ctaSecondary: "Ver Planes ($10–$650)",
+            perks: ["1 predio de prueba gratis • Cero reuniones", "Productor camina gratis • Pago con tarjeta"],
+            demo: {
+                badge: "Demo en 90 seg",
+                title: "Cómo Funciona AxisTrace",
+                subtitle: "De caminata offline en celular a expediente GeoJSON RFC 7946 y PDF con QR para TRACES NT.",
+                steps: [
+                    "1. El productor abre el link PWA sin internet ($0)",
+                    "2. Filtro IMU + cruce satelital GFW 30M post-2020",
+                    "3. Desbloqueo inmediato con tarjeta (GeoJSON + PDF)"
+                ],
+                cta: "Probar Terminal en Vivo"
+            },
             telemetry: {
                 title: "Telemetría GNSS en Finca",
                 status: "En Vivo",
@@ -224,10 +278,10 @@ export const translations = {
                 deforestation: "Cruce Deforestación:",
                 deforestationVal: "Cero post-2020",
                 crypto: "Sello de Integridad:",
-                cryptoVal: "SELLO DIGITAL"
+                cryptoVal: "SHA-256 UID"
             },
             bottom: {
-                selfService: "Autoservicio en Terreno con Smartphone",
+                selfService: "PWA Web 100% Autoservicio",
                 resolution: "Cruce con Global Forest Watch (GFW 30M)",
                 standard: "Validación IETF RFC 7946"
             }
@@ -263,7 +317,7 @@ export const translations = {
                     tag: "Grandes Extensiones",
                     badge: "Palma de Aceite",
                     title: "Plantaciones de Palma",
-                    desc: "Monitoreo perimetral y topológico de parcelas palmicultoras. Aplica a partir de la 6ta hectárea con tarifa escalable de $3 USD/ha, verificando que los racimos de fruta fresca provienen de áreas establecidas antes de 2020.",
+                    desc: "Monitoreo perimetral y topológico de parcelas palmicultoras. Aplica a partir de la 6ta hectárea con tarifa escalable de $3 USD/ha, respaldando la debida diligencia sobre áreas alineadas con la línea base forestal pre-2020.",
                     pills: ["Escalabilidad >100 ha", "Línea Base Satelital", "Trazabilidad Almazaras"]
                 },
                 cattle: {
@@ -278,11 +332,9 @@ export const translations = {
                     node: "58",
                     badge: "Punto de Geocierre #58 • Polígono Verificado",
                     question: "¿En qué rama del agro necesitas georreferenciar para ingresar a Europa?",
-                    desc: "No importa tu cultivo ni el tamaño de tu predio. Si produces café, cacao, palma, caucho, madera o ganado, AxisTrace es tu herramienta de primera milla para respaldar la debida diligencia de acceso a la Unión Europea.",
-                    ctaPrimary: "Iniciar Caminata en Terreno Ahora",
-                    ctaSecondary: "Hablar por WhatsApp (+57 301 397 0002)",
-                    ctaSecondaryText: "Contactar por WhatsApp",
-                    ctaSecondaryHref: "https://wa.me/573013970002?text=Hola%2C%20quisiera%20asesor%C3%ADa%20sobre%20georreferenciaci%C3%B3n%20EUDR%20para%20mi%20cultivo."
+                    desc: "Si exportas o acopias café, cacao, palma, caucho, madera, soya o ganado, AxisTrace entrega a tu red en campo una PWA offline sin instalaciones ni pagos para que recibas perímetros EUDR listos sin reuniones.",
+                    ctaPrimary: "Probar Gratis en Terminal",
+                    ctaSecondaryText: "Ver Planes y Precios"
                 }
             }
         },
@@ -313,9 +365,9 @@ export const translations = {
             ]
         },
         pricing: {
-            tag: "Modelo 100% Autoservicio (SaaS)",
-            title: "Planes Transparentes por Predio",
-            subtitle: "Tú o tus operarios caminan la finca con su propio teléfono. Paga únicamente por predio procesado, sin suscripciones forzosas.",
+            tag: "100% Autoservicio • Cero Reuniones",
+            title: "Planes Transparentes Autoservicio",
+            subtitle: "Prueba 1 predio gratis en la terminal. Desbloquea la descarga estandarizada GeoJSON RFC 7946 y PDF al instante con tarjeta, sin llamadas ni contratos.",
             plans: {
                 audit: {
                     badge: "Sin caminata",
@@ -332,20 +384,20 @@ export const translations = {
                     cta: "Verificar Coordenadas"
                 },
                 walk: {
-                    popular: "Más Popular en Finca",
+                    popular: "Autoservicio Inmediato",
                     badge: "1 a 5 Hectáreas",
                     title: "Pase Caminata Digital",
-                    subtitle: "Autoservicio en terreno con el celular del operario.",
+                    subtitle: "Autoservicio en terreno con desbloqueo inmediato.",
                     price: "$25",
                     unit: "USD / lote base",
-                    ref: "~ 100.000 COP",
+                    ref: "~ 100.000 COP • Activación inmediata",
                     features: [
                         "Modo bolsillo con telemetría inercial para mitigar manipulación",
                         "Cruce satelital GFW post-2020",
                         "Informe cartográfico A4 con QR",
                         "GeoJSON RFC 7946 con Identificador de Integridad (UID)"
                     ],
-                    cta: "Iniciar Caminata"
+                    cta: "Probar Gratis en Terminal"
                 },
                 corporate: {
                     badge: "Hasta 100 Predios",
@@ -359,8 +411,7 @@ export const translations = {
                         "Panel centralizado de lotes asociados",
                         "Exportación masiva en estándar RFC 7946"
                     ],
-                    cta: "Pedir por WhatsApp",
-                    ctaHref: "https://wa.me/573013970002?text=Hola%2C%20me%20interesa%20adquirir%20la%20Bolsa%20Corporativa%20(100%20predios)%20de%20AxisTRACE."
+                    cta: "Comprar Bolsa 100 Predios"
                 }
             },
             addons: {
@@ -377,11 +428,46 @@ export const translations = {
                 }
             }
         },
+        faq: {
+            tag: "Base de Conocimiento & Respuestas",
+            title: "Preguntas Frecuentes (FAQ)",
+            subtitle: "Respuestas técnicas directas sobre la normativa EUDR, formatos de exportación y funcionamiento en finca.",
+            items: [
+                {
+                    q: "¿Qué es AxisTrace y cómo apoya el cumplimiento del EUDR?",
+                    a: "AxisTrace es una plataforma digital de georreferenciación de primera milla y verificación preliminar de deforestación para productores, cooperativas y exportadores agrícolas. Permite recorrer el perímetro con un smartphone para generar archivos GeoJSON (RFC 7946) e informes técnicos PDF con sello de integridad (UID) requeridos para la debida diligencia del Reglamento (UE) 2023/1115 (EUDR)."
+                },
+                {
+                    q: "¿AxisTrace emite un certificado oficial de cumplimiento EUDR?",
+                    a: "No. Conforme al Reglamento (UE) 2023/1115, la responsabilidad legal de la debida diligencia recae sobre el operador europeo importador ante el sistema TRACES NT. AxisTrace aporta la evidencia técnica primaria: polígonos perimetrales validados, cruce satelital preliminar y sellos de integridad SHA-256 para sustentar dicha declaración."
+                },
+                {
+                    q: "¿Qué formato de polígono y coordenadas exige TRACES NT?",
+                    a: "La aduana de la Unión Europea y TRACES NT exigen polígonos cerrados bajo el estándar IETF RFC 7946 GeoJSON, en coordenadas WGS84 CRS84 con orden estricto [longitud, latitud] y precisión mínima de 6 decimales. AxisTrace genera y valida automáticamente este formato exacto."
+                },
+                {
+                    q: "¿Los productores deben descargar una app de Play Store o App Store?",
+                    a: "No. AxisTrace funciona como una Aplicación Web Progresiva (PWA) directamente en el navegador del teléfono (Chrome, Safari, Firefox). Accede a los sensores GNSS del celular y funciona sin conexión a internet en campo, eliminando descargas obligatorias de tiendas de apps."
+                },
+                {
+                    q: "¿Cómo se verifica la fecha de corte de deforestación del 31 de diciembre de 2020?",
+                    a: "El polígono capturado se contrasta contra la cobertura forestal satelital de Global Forest Watch (GFW 30M) y datos Copernicus. Se analiza si hubo eventos de pérdida de bosque posteriores al 31 de diciembre de 2020. Si se detecta deforestación, se señala en el informe; si no, queda validado como conforme a la línea base."
+                },
+                {
+                    q: "¿Cómo funciona la caminata digital bajo dosel espeso de café o cacao y sin señal?",
+                    a: "AxisTrace cuenta con arquitectura offline. Durante el recorrido bajo árboles de sombra o dosel tupido, el sistema almacena localmente los vértices satelitales y filtra rebotes espurios mediante telemetría inercial (IMU). Al volver a tener señal celular o Wi-Fi, se sincroniza y se genera el dossier digital descargable."
+                },
+                {
+                    q: "¿Cuáles son los precios y medios de pago disponibles?",
+                    a: "Modelo 100% autoservicio sin reuniones ni suscripciones forzosas: Verificación Satelital ($10 USD / predio), Pase Caminata Digital ($25 USD / predio de 1 a 5 ha) y Bolsa Corporativa ($650 USD / 100 predios, $6,50 por predio). Pago automático con tarjeta de crédito/débito, PSE y medios electrónicos locales o internacionales."
+                }
+            ]
+        },
         finalCta: {
             title: "Comienza a Georreferenciar Hoy Mismo",
-            subtitle: "100% Autoservicio en campo con tu propio smartphone. Sin suscripciones fijas ni cobros mensuales.",
+            subtitle: "100% Autoservicio en campo con tu propio smartphone. Pruébalo en la terminal y desbloquea tus entregables al instante.",
             button: "Abrir Terminal de Campo",
-            whatsappButton: "Hablar por WhatsApp (+57 301 397 0002)"
+            secondaryButton: "Ver Planes y Precios"
         },
         footer: {
             rights: "Todos los derechos reservados. Diseñado para la Primera Milla Agrícola Global."
