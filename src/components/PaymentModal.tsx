@@ -71,6 +71,29 @@ function normalizeTab(tab?: PaymentTab): 'card' | 'pse' | 'bank' {
     return 'card';
 }
 
+function resolveCheckoutUrl(
+    tab: 'card' | 'pse' | 'bank',
+    plan: PlanPaymentInfo | null
+): string {
+    if (plan?.checkoutUrl) return plan.checkoutUrl;
+
+    const price = plan?.priceUsd || '';
+    const isAudit = price.includes('10');
+    const isCorporate = price.includes('650');
+
+    if (tab === 'pse') {
+        if (isAudit && process.env.NEXT_PUBLIC_WOMPI_AUDIT_URL) return process.env.NEXT_PUBLIC_WOMPI_AUDIT_URL;
+        if (isCorporate && process.env.NEXT_PUBLIC_WOMPI_CORPORATE_URL) return process.env.NEXT_PUBLIC_WOMPI_CORPORATE_URL;
+        if (!isAudit && !isCorporate && process.env.NEXT_PUBLIC_WOMPI_WALK_URL) return process.env.NEXT_PUBLIC_WOMPI_WALK_URL;
+        return process.env.NEXT_PUBLIC_WOMPI_CHECKOUT_URL || process.env.NEXT_PUBLIC_CHECKOUT_URL || '';
+    }
+
+    if (isAudit && process.env.NEXT_PUBLIC_STRIPE_AUDIT_URL) return process.env.NEXT_PUBLIC_STRIPE_AUDIT_URL;
+    if (isCorporate && process.env.NEXT_PUBLIC_STRIPE_CORPORATE_URL) return process.env.NEXT_PUBLIC_STRIPE_CORPORATE_URL;
+    if (!isAudit && !isCorporate && process.env.NEXT_PUBLIC_STRIPE_WALK_URL) return process.env.NEXT_PUBLIC_STRIPE_WALK_URL;
+    return process.env.NEXT_PUBLIC_STRIPE_CHECKOUT_URL || process.env.NEXT_PUBLIC_CHECKOUT_URL || '';
+}
+
 export default function PaymentModal({ isOpen, onClose, plan, lang, defaultTab = 'card' }: PaymentModalProps) {
     const [activeTab, setActiveTab] = useState<'card' | 'pse' | 'bank'>(normalizeTab(defaultTab));
     const [email, setEmail] = useState('');
@@ -85,7 +108,7 @@ export default function PaymentModal({ isOpen, onClose, plan, lang, defaultTab =
 
     const planName = plan?.title || (lang === 'es' ? 'Pase Caminata Digital' : 'Digital Walk Pass');
     const priceText = plan ? `${plan.priceUsd} (${plan.priceCop})` : '$25 USD (~ 100.000 COP)';
-    const externalCheckoutUrl = plan?.checkoutUrl || process.env.NEXT_PUBLIC_CHECKOUT_URL || '';
+    const externalCheckoutUrl = resolveCheckoutUrl(activeTab, plan);
 
     const handleSelfServiceCheckout = (e: React.FormEvent) => {
         e.preventDefault();
