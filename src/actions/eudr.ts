@@ -108,7 +108,17 @@ export async function validateDeforestationWithGFW(geoJson: string): Promise<Gfw
             });
 
             if (!response.ok) {
-                throw new Error(`GFW API HTTP ${response.status}: ${response.statusText}`);
+                const errText = await response.text().catch(() => '');
+                const detail = errText.replace(/\s+/g, ' ').slice(0, 140) || response.statusText;
+                return {
+                    success: false,
+                    status: 'NO_VERIFICADO',
+                    isDeforestationFree: null,
+                    lossDetectedHa: null,
+                    cutoffDate: '31-Dec-2020',
+                    dataSource: 'GFW / UMD Tree Cover Loss',
+                    error: `GFW HTTP ${response.status}: ${detail}`
+                };
             }
 
             const result = await response.json();
@@ -127,7 +137,10 @@ export async function validateDeforestationWithGFW(geoJson: string): Promise<Gfw
                 dataSource: 'GFW / UMD Tree Cover Loss (Landsat 30m)'
             };
         } catch (apiErr: any) {
-            console.warn('GFW query network or service error:', apiErr?.message || apiErr);
+            const msg = apiErr?.name === 'TimeoutError'
+                ? 'Timeout GFW (12s): la API satelital tardó demasiado en responder.'
+                : `Error GFW: ${apiErr?.message || 'Sin conexión'}`;
+            console.warn('GFW query network or service error:', msg);
             // CRÍTICO: Nunca fingir aprobación en caso de falla de red o servicio
             return {
                 success: false,
@@ -136,7 +149,7 @@ export async function validateDeforestationWithGFW(geoJson: string): Promise<Gfw
                 lossDetectedHa: null,
                 cutoffDate: '31-Dec-2020',
                 dataSource: 'GFW / UMD Tree Cover Loss',
-                error: 'Consulta satelital no disponible o sin conexión. Estado: NO_VERIFICADO.'
+                error: msg
             };
         }
     } catch (e: any) {
