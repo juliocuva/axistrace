@@ -225,29 +225,34 @@ export default function LandingPage() {
             </section>
 
             {/* SECCIÓN DEMO & CÓMO FUNCIONA (DESPUÉS DEL HERO) */}
-            <section id="plataforma" className="relative z-10 py-16 sm:py-24 px-4 bg-gradient-to-b from-[#040E17] via-[#082840]/35 to-[#040E17] border-b border-[#0C3C60]/50">
-                <div className="max-w-5xl mx-auto">
-                    <div className="rounded-3xl bg-[#040E17]/90 border border-[#83DF9C]/35 p-6 sm:p-8 shadow-2xl space-y-6">
-                        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#0C3C60]">
+            <section id="plataforma" className="relative z-10 py-16 sm:py-24 px-4 bg-[#040E17] border-b border-[#0C3C60]/60 overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(131,223,156,0.12),transparent_60%)] pointer-events-none" />
+                <div className="max-w-5xl mx-auto relative z-10">
+                    <div className="rounded-3xl bg-gradient-to-br from-[#082840]/95 via-[#051828] to-[#040E17] border-2 border-[#83DF9C]/45 p-6 sm:p-9 shadow-[0_24px_70px_rgba(0,0,0,0.55)] space-y-6">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#83DF9C]/20">
                             <div className="flex items-center gap-2.5">
-                                <Activity className="w-5 h-5 text-[#83DF9C] animate-pulse" />
+                                <div className="w-8 h-8 rounded-xl bg-[#83DF9C]/15 border border-[#83DF9C]/40 flex items-center justify-center">
+                                    <Activity className="w-4 h-4 text-[#83DF9C] animate-pulse" />
+                                </div>
                                 <h2 className="text-lg sm:text-2xl font-black text-white">{t.hero.demo.title}</h2>
                             </div>
-                            <span className="text-[11px] uppercase font-black px-3 py-1 rounded-full bg-[#83DF9C]/20 text-[#83DF9C] border border-[#83DF9C]/30">
+                            <span className="text-[11px] uppercase font-black px-3.5 py-1 rounded-full bg-[#83DF9C] text-[#040E17] shadow">
                                 {t.hero.demo.badge}
                             </span>
                         </div>
 
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                             <div className="lg:col-span-7 space-y-4">
-                                <p className="text-xs sm:text-sm text-[#FAF2CA]/85 leading-relaxed">
+                                <p className="text-xs sm:text-sm text-[#FAF2CA]/90 leading-relaxed">
                                     {t.hero.demo.subtitle}
                                 </p>
-                                <ul className="space-y-3 text-xs sm:text-sm text-white font-medium">
+                                <ul className="space-y-3 text-xs sm:text-sm text-white font-semibold">
                                     {t.hero.demo.steps.map((step, idx) => (
-                                        <li key={idx} className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#082840]/65 border border-[#0C3C60]">
-                                            <CheckCircle2 className="w-4 h-4 text-[#83DF9C] shrink-0 mt-0.5" />
-                                            <span>{step}</span>
+                                        <li key={idx} className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#040E17]/80 border border-[#83DF9C]/25 shadow-md">
+                                            <span className="w-7 h-7 rounded-xl bg-[#83DF9C] text-[#040E17] font-black text-xs flex items-center justify-center shrink-0">
+                                                {idx + 1}
+                                            </span>
+                                            <span>{step.replace(/^\d+\.\s*/, '')}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -255,7 +260,7 @@ export default function LandingPage() {
 
                             <div className="lg:col-span-5 space-y-4">
                                 {process.env.NEXT_PUBLIC_DEMO_VIDEO_URL && (
-                                    <div className="aspect-video w-full rounded-2xl overflow-hidden border border-[#0C3C60] bg-black">
+                                    <div className="aspect-video w-full rounded-2xl overflow-hidden border border-[#83DF9C]/40 bg-black shadow-xl">
                                         <iframe
                                             src={process.env.NEXT_PUBLIC_DEMO_VIDEO_URL}
                                             title={t.hero.demo.title}
@@ -267,23 +272,23 @@ export default function LandingPage() {
                                 )}
 
                                 <div className="grid grid-cols-3 gap-2.5 text-[11px]">
-                                    <div className="p-3 rounded-xl bg-[#082840]/70 border border-[#0C3C60]">
-                                        <div className="text-[#FAF2CA]/55">{t.hero.telemetry.accuracy}</div>
-                                        <div className="font-bold text-[#83DF9C] mt-1">{t.hero.telemetry.accuracyVal}</div>
+                                    <div className="p-3 rounded-xl bg-[#040E17]/85 border border-[#83DF9C]/25">
+                                        <div className="text-[#FAF2CA]/60">{t.hero.telemetry.accuracy}</div>
+                                        <div className="font-black text-[#83DF9C] mt-1">{t.hero.telemetry.accuracyVal}</div>
                                     </div>
-                                    <div className="p-3 rounded-xl bg-[#082840]/70 border border-[#0C3C60]">
-                                        <div className="text-[#FAF2CA]/55">{t.hero.telemetry.deforestation}</div>
-                                        <div className="font-bold text-white mt-1">{t.hero.telemetry.deforestationVal}</div>
+                                    <div className="p-3 rounded-xl bg-[#040E17]/85 border border-[#83DF9C]/25">
+                                        <div className="text-[#FAF2CA]/60">{t.hero.telemetry.deforestation}</div>
+                                        <div className="font-black text-white mt-1">{t.hero.telemetry.deforestationVal}</div>
                                     </div>
-                                    <div className="p-3 rounded-xl bg-[#082840]/70 border border-[#0C3C60]">
-                                        <div className="text-[#FAF2CA]/55">{t.hero.telemetry.crypto}</div>
-                                        <div className="font-mono font-bold text-[#83DF9C] mt-1">{t.hero.telemetry.cryptoVal}</div>
+                                    <div className="p-3 rounded-xl bg-[#040E17]/85 border border-[#83DF9C]/25">
+                                        <div className="text-[#FAF2CA]/60">{t.hero.telemetry.crypto}</div>
+                                        <div className="font-mono font-black text-[#83DF9C] mt-1">{t.hero.telemetry.cryptoVal}</div>
                                     </div>
                                 </div>
 
                                 <Link
                                     href="/terminal"
-                                    className="w-full py-3.5 px-5 rounded-xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-xs sm:text-sm font-black text-[#040E17] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#83DF9C]/20"
+                                    className="w-full py-3.5 px-5 rounded-xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-xs sm:text-sm font-black text-[#040E17] transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#83DF9C]/25 hover:scale-[1.01]"
                                 >
                                     <Compass className="w-4 h-4" />
                                     <span>{t.hero.demo.cta}</span>
@@ -295,17 +300,17 @@ export default function LandingPage() {
                 </div>
             </section>
 
-            {/* SECCIÓN PLANES & PRECIOS (Tonos Unificados con la Terminal y App) */}
-            <section id="planes" className="relative z-10 py-20 sm:py-28 px-4 bg-[#082840] text-[#FAF2CA] border-y border-[#0C3C60]/60">
+            {/* SECCIÓN PLANES & PRECIOS (Alto Contraste Claro tipo Hostinger) */}
+            <section id="planes" className="relative z-10 py-20 sm:py-28 px-4 bg-[#F2F6F4] text-[#040E17]">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center max-w-2xl mx-auto mb-14">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#83DF9C]/15 text-[#83DF9C] text-xs font-bold uppercase tracking-wider mb-3 border border-[#83DF9C]/30">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#082840] text-[#83DF9C] text-xs font-black uppercase tracking-wider mb-3 shadow-sm">
                             {t.pricing.tag}
                         </div>
-                        <h2 className="text-2xl sm:text-4xl font-black text-white">
+                        <h2 className="text-2xl sm:text-4xl font-black text-[#040E17] tracking-tight">
                             {t.pricing.title}
                         </h2>
-                        <p className="mt-2 text-xs sm:text-sm text-[#FAF2CA]/75">
+                        <p className="mt-2.5 text-xs sm:text-sm text-[#082840]/80 font-medium">
                             {t.pricing.subtitle}
                         </p>
                     </div>
@@ -313,35 +318,35 @@ export default function LandingPage() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
 
                         {/* Plan 1: Satellite Polygon Check ($10) */}
-                        <div className="p-6 sm:p-7 rounded-3xl bg-[#0C3C60]/30 border border-[#0C3C60]/70 shadow-xl flex flex-col justify-between text-[#FAF2CA]">
+                        <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#D4E2DC] shadow-xl shadow-[#082840]/5 flex flex-col justify-between text-[#040E17] hover:border-[#0E5A36]/50 transition-all">
                             <div>
                                 <div className="flex items-center justify-between mb-4">
-                                    <div className="w-10 h-10 rounded-xl bg-[#0C3C60]/50 border border-[#0C3C60] flex items-center justify-center text-[#83DF9C]">
+                                    <div className="w-10 h-10 rounded-xl bg-[#082840]/10 border border-[#082840]/15 flex items-center justify-center text-[#0E5A36]">
                                         <Satellite className="w-5 h-5" />
                                     </div>
-                                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#0C3C60]/50 text-[#FAF2CA]/80 border border-[#0C3C60]">
+                                    <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#082840]/10 text-[#082840]">
                                         {t.pricing.plans.audit.badge}
                                     </span>
                                 </div>
-                                <h3 className="text-lg font-bold text-white mb-1">{t.pricing.plans.audit.title}</h3>
-                                <p className="text-xs text-[#FAF2CA]/70 mb-6">
+                                <h3 className="text-lg font-black text-[#040E17] mb-1">{t.pricing.plans.audit.title}</h3>
+                                <p className="text-xs text-[#082840]/70 mb-6">
                                     {t.pricing.plans.audit.subtitle}
                                 </p>
 
-                                <div className="mb-6 pb-6 border-b border-[#0C3C60]/60">
+                                <div className="mb-6 pb-6 border-b border-[#E5ECE9]">
                                     <div className="flex items-baseline gap-1">
-                                        <span className="text-3xl font-black text-white">{t.pricing.plans.audit.price}</span>
-                                        <span className="text-xs text-[#FAF2CA]/60 font-semibold">{t.pricing.plans.audit.unit}</span>
+                                        <span className="text-4xl font-black text-[#040E17]">{t.pricing.plans.audit.price}</span>
+                                        <span className="text-xs text-[#082840]/65 font-semibold">{t.pricing.plans.audit.unit}</span>
                                     </div>
-                                    <div className="text-[11px] text-[#83DF9C] font-bold mt-0.5">
+                                    <div className="text-[11px] text-[#0E5A36] font-bold mt-1">
                                         {t.pricing.plans.audit.ref}
                                     </div>
                                 </div>
 
-                                <ul className="space-y-2.5 text-xs text-[#FAF2CA]/85">
+                                <ul className="space-y-2.5 text-xs text-[#082840]/85 font-medium">
                                     {t.pricing.plans.audit.features.map((f, idx) => (
                                         <li key={idx} className="flex items-start gap-2">
-                                            <CheckCircle2 className="w-4 h-4 text-[#83DF9C] shrink-0 mt-0.5" />
+                                            <CheckCircle2 className="w-4 h-4 text-[#0E5A36] shrink-0 mt-0.5" />
                                             <span>{f}</span>
                                         </li>
                                     ))}
@@ -356,40 +361,40 @@ export default function LandingPage() {
                                         t.pricing.plans.audit.ref,
                                         'card'
                                     )}
-                                    className="w-full py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-black text-white text-center transition-all flex items-center justify-center gap-2 shadow-md"
+                                    className="w-full py-3.5 px-4 rounded-xl bg-[#082840] hover:bg-[#0C3C60] text-xs font-black text-white text-center transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
                                 >
                                     <span>{t.pricing.plans.audit.cta}</span>
-                                    <ArrowRight className="w-3.5 h-3.5 text-white" />
+                                    <ArrowRight className="w-3.5 h-3.5 text-[#83DF9C]" />
                                 </button>
                             </div>
                         </div>
 
-                        {/* Plan 2: Featured (Tarjeta Destacada) */}
-                        <div className="p-6 sm:p-7 rounded-3xl bg-[#0C3C60]/40 text-white border-2 border-[#83DF9C] shadow-2xl shadow-[#83DF9C]/10 flex flex-col justify-between relative scale-[1.02]">
-                            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#83DF9C] text-[#040E17] text-[10px] font-black uppercase tracking-wider shadow">
+                        {/* Plan 2: Featured (Tarjeta Destacada Oscura sobre Fondo Claro) */}
+                        <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-b from-[#082840] to-[#040E17] text-white border-2 border-[#83DF9C] shadow-2xl shadow-[#082840]/25 flex flex-col justify-between relative md:scale-[1.03]">
+                            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#83DF9C] text-[#040E17] text-[10px] font-black uppercase tracking-wider shadow-md whitespace-nowrap">
                                 {t.pricing.plans.walk.popular}
                             </div>
 
                             <div>
-                                <div className="flex items-center justify-between mb-4">
-                                    <div className="w-10 h-10 rounded-xl bg-[#83DF9C]/15 border border-[#83DF9C]/30 flex items-center justify-center text-[#83DF9C]">
+                                <div className="flex items-center justify-between mb-4 mt-1">
+                                    <div className="w-10 h-10 rounded-xl bg-[#83DF9C]/15 border border-[#83DF9C]/40 flex items-center justify-center text-[#83DF9C]">
                                         <Smartphone className="w-5 h-5" />
                                     </div>
-                                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#83DF9C]/15 text-[#83DF9C] border border-[#83DF9C]/30">
+                                    <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#83DF9C]/15 text-[#83DF9C] border border-[#83DF9C]/30">
                                         {t.pricing.plans.walk.badge}
                                     </span>
                                 </div>
-                                <h3 className="text-lg font-bold text-white mb-1">{t.pricing.plans.walk.title}</h3>
-                                <p className="text-xs text-[#FAF2CA]/65 mb-6">
+                                <h3 className="text-lg font-black text-white mb-1">{t.pricing.plans.walk.title}</h3>
+                                <p className="text-xs text-[#FAF2CA]/75 mb-6">
                                     {t.pricing.plans.walk.subtitle}
                                 </p>
                                 
-                                <div className="mb-6 pb-6 border-b border-[#0C3C60]/60">
+                                <div className="mb-6 pb-6 border-b border-white/10">
                                     <div className="flex items-baseline gap-1">
-                                        <span className="text-3xl font-black text-[#83DF9C]">{t.pricing.plans.walk.price}</span>
-                                        <span className="text-xs text-[#FAF2CA]/60 font-semibold">{t.pricing.plans.walk.unit}</span>
+                                        <span className="text-4xl font-black text-[#83DF9C]">{t.pricing.plans.walk.price}</span>
+                                        <span className="text-xs text-[#FAF2CA]/70 font-semibold">{t.pricing.plans.walk.unit}</span>
                                     </div>
-                                    <div className="text-[11px] text-[#FAF2CA]/75 font-medium mt-0.5">
+                                    <div className="text-[11px] text-[#FAF2CA]/80 font-medium mt-1">
                                         {t.pricing.plans.walk.ref}
                                     </div>
                                 </div>
@@ -421,7 +426,7 @@ export default function LandingPage() {
                                         t.pricing.plans.walk.ref,
                                         'card'
                                     )}
-                                    className="mt-2.5 w-full py-2.5 px-3 rounded-xl bg-[#E6EAEC] hover:bg-white border border-[#082840]/20 text-[11px] font-bold text-[#082840] text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                                    className="mt-2.5 w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold text-white text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
                                     <span>{lang === 'es' ? 'Pagar con Tarjeta / PSE' : 'Pay by Card / Instant'}</span>
                                 </button>
@@ -429,35 +434,35 @@ export default function LandingPage() {
                         </div>
 
                         {/* Plan 3: Corporate */}
-                        <div className="p-6 sm:p-7 rounded-3xl bg-[#0C3C60]/30 border border-[#0C3C60]/70 shadow-xl flex flex-col justify-between text-[#FAF2CA]">
+                        <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#D4E2DC] shadow-xl shadow-[#082840]/5 flex flex-col justify-between text-[#040E17] hover:border-[#0E5A36]/50 transition-all">
                             <div>
                                 <div className="flex items-center justify-between mb-4">
-                                    <div className="w-10 h-10 rounded-xl bg-[#0C3C60]/50 border border-[#0C3C60] flex items-center justify-center text-[#83DF9C]">
+                                    <div className="w-10 h-10 rounded-xl bg-[#082840]/10 border border-[#082840]/15 flex items-center justify-center text-[#0E5A36]">
                                         <Users className="w-5 h-5" />
                                     </div>
-                                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#0C3C60]/50 text-[#FAF2CA]/80 border border-[#0C3C60]">
+                                    <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#082840]/10 text-[#082840]">
                                         {t.pricing.plans.corporate.badge}
                                     </span>
                                 </div>
-                                <h3 className="text-lg font-bold text-white mb-1">{t.pricing.plans.corporate.title}</h3>
-                                <p className="text-xs text-[#FAF2CA]/70 mb-6">
+                                <h3 className="text-lg font-black text-[#040E17] mb-1">{t.pricing.plans.corporate.title}</h3>
+                                <p className="text-xs text-[#082840]/70 mb-6">
                                     {t.pricing.plans.corporate.subtitle}
                                 </p>
                                 
-                                <div className="mb-6 pb-6 border-b border-[#0C3C60]/60">
+                                <div className="mb-6 pb-6 border-b border-[#E5ECE9]">
                                     <div className="flex items-baseline gap-1">
-                                        <span className="text-3xl font-black text-white">{t.pricing.plans.corporate.price}</span>
-                                        <span className="text-xs text-[#FAF2CA]/60 font-semibold">{t.pricing.plans.corporate.unit}</span>
+                                        <span className="text-4xl font-black text-[#040E17]">{t.pricing.plans.corporate.price}</span>
+                                        <span className="text-xs text-[#082840]/65 font-semibold">{t.pricing.plans.corporate.unit}</span>
                                     </div>
-                                    <div className="text-[11px] text-[#83DF9C] font-bold mt-0.5">
+                                    <div className="text-[11px] text-[#0E5A36] font-bold mt-1">
                                         {t.pricing.plans.corporate.ref}
                                     </div>
                                 </div>
 
-                                <ul className="space-y-2.5 text-xs text-[#FAF2CA]/85">
+                                <ul className="space-y-2.5 text-xs text-[#082840]/85 font-medium">
                                     {t.pricing.plans.corporate.features.map((f, idx) => (
                                         <li key={idx} className="flex items-start gap-2">
-                                            <CheckCircle2 className="w-4 h-4 text-[#83DF9C] shrink-0 mt-0.5" />
+                                            <CheckCircle2 className="w-4 h-4 text-[#0E5A36] shrink-0 mt-0.5" />
                                             <span>{f}</span>
                                         </li>
                                     ))}
@@ -472,10 +477,10 @@ export default function LandingPage() {
                                         t.pricing.plans.corporate.ref,
                                         'card'
                                     )}
-                                    className="w-full py-3.5 px-4 rounded-xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-xs font-black text-[#040E17] text-center transition-all flex items-center justify-center gap-2 shadow-md"
+                                    className="w-full py-3.5 px-4 rounded-xl bg-[#0E5A36] hover:bg-[#0A4529] text-xs font-black text-white text-center transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
                                 >
                                     <span>{t.pricing.plans.corporate.cta}</span>
-                                    <ArrowRight className="w-3.5 h-3.5 text-[#040E17]" />
+                                    <ArrowRight className="w-3.5 h-3.5 text-[#83DF9C]" />
                                 </button>
 
                                 <button
@@ -485,7 +490,7 @@ export default function LandingPage() {
                                         t.pricing.plans.corporate.ref,
                                         'bank'
                                     )}
-                                    className="mt-2.5 w-full py-2.5 px-3 rounded-xl bg-[#E6EAEC] hover:bg-white border border-[#082840]/20 text-[11px] font-bold text-[#082840] text-center transition-all flex items-center justify-center gap-1.5"
+                                    className="mt-2.5 w-full py-2.5 px-3 rounded-xl bg-[#E8EFEA] hover:bg-[#DCE7E0] border border-[#082840]/15 text-[11px] font-bold text-[#082840] text-center transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
                                     <span>{lang === 'es' ? 'Factura Corporativa / PSE' : 'Corporate Invoice / PSE'}</span>
                                 </button>
@@ -495,29 +500,29 @@ export default function LandingPage() {
 
                     {/* Add-ons & Technical Deliverables Strip */}
                     <div className="mt-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="p-5 rounded-2xl bg-[#040E17]/70 border border-[#0C3C60] flex items-center justify-between gap-4">
+                        <div className="p-5 rounded-2xl bg-white border border-[#D4E2DC] shadow-sm flex items-center justify-between gap-4">
                             <div className="flex items-start gap-3">
-                                <PlusCircle className="w-5 h-5 text-[#83DF9C] shrink-0 mt-0.5" />
+                                <PlusCircle className="w-5 h-5 text-[#0E5A36] shrink-0 mt-0.5" />
                                 <div>
-                                    <div className="text-xs font-black text-white">{t.pricing.addons.extraHa.title}</div>
-                                    <p className="text-[11px] text-[#FAF2CA]/70 mt-0.5">{t.pricing.addons.extraHa.desc}</p>
+                                    <div className="text-xs font-black text-[#040E17]">{t.pricing.addons.extraHa.title}</div>
+                                    <p className="text-[11px] text-[#082840]/75 mt-0.5">{t.pricing.addons.extraHa.desc}</p>
                                 </div>
                             </div>
                             <div className="text-right shrink-0">
-                                <div className="text-sm font-black text-[#83DF9C]">{t.pricing.addons.extraHa.price}</div>
-                                <div className="text-[10px] text-[#FAF2CA]/60">{t.pricing.addons.extraHa.ref}</div>
+                                <div className="text-sm font-black text-[#0E5A36]">{t.pricing.addons.extraHa.price}</div>
+                                <div className="text-[10px] text-[#082840]/60">{t.pricing.addons.extraHa.ref}</div>
                             </div>
                         </div>
 
-                        <div className="p-5 rounded-2xl bg-[#040E17]/70 border border-[#0C3C60] flex items-center justify-between gap-4">
+                        <div className="p-5 rounded-2xl bg-white border border-[#D4E2DC] shadow-sm flex items-center justify-between gap-4">
                             <div className="flex items-start gap-3">
-                                <FileText className="w-5 h-5 text-[#83DF9C] shrink-0 mt-0.5" />
+                                <FileText className="w-5 h-5 text-[#0E5A36] shrink-0 mt-0.5" />
                                 <div>
-                                    <div className="text-xs font-black text-white">{t.pricing.addons.deliverables.title}</div>
-                                    <p className="text-[11px] text-[#FAF2CA]/70 mt-0.5">{t.pricing.addons.deliverables.desc}</p>
+                                    <div className="text-xs font-black text-[#040E17]">{t.pricing.addons.deliverables.title}</div>
+                                    <p className="text-[11px] text-[#082840]/75 mt-0.5">{t.pricing.addons.deliverables.desc}</p>
                                 </div>
                             </div>
-                            <span className="px-2.5 py-1 rounded-full bg-[#83DF9C]/15 border border-[#83DF9C]/30 text-[#83DF9C] text-[10px] font-black uppercase shrink-0">
+                            <span className="px-2.5 py-1 rounded-full bg-[#0E5A36]/10 border border-[#0E5A36]/25 text-[#0E5A36] text-[10px] font-black uppercase shrink-0">
                                 {t.pricing.addons.deliverables.badge}
                             </span>
                         </div>
