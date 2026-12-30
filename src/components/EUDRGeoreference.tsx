@@ -304,6 +304,7 @@ export default function EUDRGeoreference({
     const isCompleted = Boolean(geoJsonData && !isCapturing);
     const [isGfwValidating, setIsGfwValidating] = useState<boolean>(false);
     const [gfwStatus, setGfwStatus] = useState<'idle' | 'secure' | 'warning' | 'error' | 'unverified'>('idle');
+    const [gfwErrorMsg, setGfwErrorMsg] = useState<string | null>(null);
     const [lossHa, setLossHa] = useState<number>(0);
     const [copiedCoords, setCopiedCoords] = useState(false);
     const [exportFileName, setExportFileName] = useState<string>('');
@@ -565,6 +566,54 @@ export default function EUDRGeoreference({
         }
     }, []);
 
+    const runGfwValidation = useCallback(async (geoJsonStr: string) => {
+        if (!geoJsonStr) return;
+        setIsGfwValidating(true);
+        setGfwErrorMsg(null);
+        try {
+            const result = await validateDeforestationWithGFW(geoJsonStr);
+            if (result && result.success) {
+                const detectedLoss = result.lossDetectedHa || 0;
+                setLossHa(detectedLoss);
+                const nextStatus =
+                    result.status === 'SIN_PERDIDA_DETECTADA'
+                        ? 'secure'
+                        : result.status === 'PERDIDA_DETECTADA'
+                        ? 'warning'
+                        : 'unverified';
+                setGfwStatus(nextStatus);
+                if (nextStatus === 'unverified' && result.details) {
+                    setGfwErrorMsg(result.details);
+                }
+
+                // Sync validated EUDR properties back into the stored GeoJSON
+                try {
+                    const parsed = JSON.parse(geoJsonStr);
+                    if (parsed?.type === 'FeatureCollection' && parsed.features?.[0]?.properties) {
+                        parsed.features[0].properties.DeforestationHa = detectedLoss;
+                        parsed.features[0].properties.EudrStatus = result.status;
+                        const updatedGeoJson = JSON.stringify(parsed, null, 2);
+                        setGeoJsonData(updatedGeoJson);
+                        if (onPolygonChange) onPolygonChange(updatedGeoJson);
+                    }
+                } catch {
+                    // Ignore JSON sync errors if external GeoJSON has non-standard structure
+                }
+            } else {
+                setGfwStatus('unverified');
+                setGfwErrorMsg(result?.error || null);
+            }
+        } catch {
+            setGfwStatus('unverified');
+            setGfwErrorMsg(isEn ? 'Network error querying satellite baseline.' : 'Error de red consultando línea base satelital.');
+        } finally {
+            setIsGfwValidating(false);
+            setTimeout(() => {
+                void captureEvidenceScreenshot();
+            }, 350);
+        }
+    }, [isEn, onPolygonChange, captureEvidenceScreenshot]);
+
     // Finish mapping, build GeoJSON, and auto-capture evidence
     const handleFinishMapping = useCallback(
         async (isAutoClosed = false) => {
@@ -668,24 +717,7 @@ export default function EUDRGeoreference({
             if (onPolygonChange) onPolygonChange(generatedGeoJson);
 
             // Query GFW UMD satellite dataset
-            validateDeforestationWithGFW(generatedGeoJson)
-                .then(result => {
-                    if (result && result.success) {
-                        setLossHa(result.lossDetectedHa || 0);
-                        if (result.status === 'SIN_PERDIDA_DETECTADA') {
-                            setGfwStatus('secure');
-                        } else if (result.status === 'PERDIDA_DETECTADA') {
-                            setGfwStatus('warning');
-                        } else {
-                            setGfwStatus('unverified');
-                        }
-                    } else {
-                        setGfwStatus('unverified');
-                    }
-                })
-                .catch(() => {
-                    setGfwStatus('unverified');
-                });
+            void runGfwValidation(generatedGeoJson);
 
             setIsCapturing(false);
             isCapturingRef.current = false;
@@ -1137,24 +1169,7 @@ export default function EUDRGeoreference({
                 setExportFileName(file.name.replace(/\.[^/.]+$/, ''));
                 if (onPolygonChange) onPolygonChange(strGeoJson);
 
-                validateDeforestationWithGFW(strGeoJson)
-                    .then(res => {
-                        if (res && res.success) {
-                            setLossHa(res.lossDetectedHa || 0);
-                            if (res.status === 'SIN_PERDIDA_DETECTADA') {
-                                setGfwStatus('secure');
-                            } else if (res.status === 'PERDIDA_DETECTADA') {
-                                setGfwStatus('warning');
-                            } else {
-                                setGfwStatus('unverified');
-                            }
-                        } else {
-                            setGfwStatus('unverified');
-                        }
-                    })
-                    .catch(() => {
-                        setGfwStatus('unverified');
-                    });
+                void runGfwValidation(strGeoJson);
             } catch (err: any) {
                 alert(isEn ? `Error loading file: ${err.message}` : `Error cargando archivo: ${err.message}`);
             }
@@ -1647,13 +1662,28 @@ export default function EUDRGeoreference({
 
                             {/* 5. Deforestación Dinámica */}
                             <div className="bg-white/5 p-2.5 sm:p-3 rounded-xl border border-white/10 shadow-sm col-span-2 sm:col-span-1">
-                                <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-white/60">
-                                    {isEn ? '2020 Baseline' : 'Línea Base 2020'}
-                                </p>
+                                <div className="flex items-center justify-between gap-2">
+                                    <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-white/60">
+                                        {isEn ? '2020 Baseline' : 'Línea Base 2020'}
+                                    </p>
+                                    {!isGfwValidating && (gfwStatus === 'unverified' || gfwStatus === 'error' || (gfwStatus === 'idle' && geoJsonData)) && (
+                                        <button
+                                            type="button"
+                                            onClick={() => void runGfwValidation(geoJsonData)}
+                                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-[8px] font-bold uppercase tracking-wider transition cursor-pointer"
+                                            title={gfwErrorMsg || (isEn ? 'Retry satellite check' : 'Reintentar consulta satelital')}
+                                        >
+                                            <RotateCcw className="w-2.5 h-2.5" />
+                                            <span>{isEn ? 'Retry' : 'Reintentar'}</span>
+                                        </button>
+                                    )}
+                                </div>
                                 <p className="text-[11px] sm:text-xs font-black mt-1 uppercase flex items-center gap-1">
                                     <span
                                         className={`w-1.5 h-1.5 rounded-full ${
-                                            gfwStatus === 'secure'
+                                            isGfwValidating
+                                                ? 'bg-sky-400 animate-pulse'
+                                                : gfwStatus === 'secure'
                                                 ? 'bg-[#83DF9C]'
                                                 : gfwStatus === 'warning'
                                                 ? 'bg-red-500 animate-pulse'
@@ -1661,7 +1691,9 @@ export default function EUDRGeoreference({
                                         }`}
                                     ></span>
                                     <span className="truncate text-white">
-                                        {gfwStatus === 'secure'
+                                        {isGfwValidating
+                                            ? (isEn ? 'Checking Satellite...' : 'Consultando Satélite...')
+                                            : gfwStatus === 'secure'
                                             ? (isEn ? '0.00 ha Forest Loss' : '0.00 ha Pérdida Bosque')
                                             : gfwStatus === 'warning'
                                             ? `${lossHa.toFixed(2)} ha ${isEn ? 'Forest Loss' : 'Pérdida Bosque'}`
@@ -1670,19 +1702,28 @@ export default function EUDRGeoreference({
                                 </p>
                                 <p
                                     className={`text-[8px] sm:text-[9px] font-black ${
-                                        gfwStatus === 'secure'
+                                        isGfwValidating
+                                            ? 'text-sky-300'
+                                            : gfwStatus === 'secure'
                                             ? 'text-[#83DF9C]'
                                             : gfwStatus === 'warning'
                                             ? 'text-red-400'
                                             : 'text-amber-400'
                                     }`}
                                 >
-                                    {gfwStatus === 'secure'
+                                    {isGfwValidating
+                                        ? 'GFW UMD 30M...'
+                                        : gfwStatus === 'secure'
                                         ? (isEn ? 'NO LOSS DETECTED' : 'SIN PÉRDIDA DETECTADA')
                                         : gfwStatus === 'warning'
                                         ? (isEn ? 'DEFORESTATION ALERT' : 'ALERTA DEFORESTACIÓN')
                                         : (isEn ? 'UNVERIFIED (GFW UMD 30M)' : 'NO VERIFICADO (GFW UMD 30M)')}
                                 </p>
+                                {!isGfwValidating && gfwStatus === 'unverified' && gfwErrorMsg && (
+                                    <p className="text-[8px] text-amber-200/80 mt-0.5 truncate" title={gfwErrorMsg}>
+                                        {gfwErrorMsg}
+                                    </p>
+                                )}
                             </div>
                         </div>
 

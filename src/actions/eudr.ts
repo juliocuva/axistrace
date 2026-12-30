@@ -71,6 +71,19 @@ export async function validateDeforestationWithGFW(geoJson: string): Promise<Gfw
             };
         }
 
+        const apiKey = process.env.GFW_API_KEY;
+        if (!apiKey) {
+            return {
+                success: false,
+                status: 'NO_VERIFICADO',
+                isDeforestationFree: null,
+                lossDetectedHa: null,
+                cutoffDate: '31-Dec-2020',
+                dataSource: 'GFW / UMD Tree Cover Loss',
+                error: 'GFW_API_KEY no configurada en el servidor.'
+            };
+        }
+
         const URL = 'https://data-api.globalforestwatch.org/dataset/umd_tree_cover_loss/latest/query';
         
         const sql = `
@@ -84,12 +97,14 @@ export async function validateDeforestationWithGFW(geoJson: string): Promise<Gfw
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    'x-api-key': apiKey,
+                    'Origin': process.env.GFW_ORIGIN || 'https://axistrace.app',
                 },
                 body: JSON.stringify({
                     sql: sql,
                     geometry: geometry
                 }),
-                signal: AbortSignal.timeout(8000) 
+                signal: AbortSignal.timeout(12000) 
             });
 
             if (!response.ok) {
