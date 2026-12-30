@@ -477,10 +477,10 @@ export default function LandingPage() {
                                         t.pricing.plans.corporate.ref,
                                         'card'
                                     )}
-                                    className="w-full py-3.5 px-4 rounded-xl bg-[#0E5A36] hover:bg-[#0A4529] text-xs font-black text-white text-center transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                                    className="w-full py-3.5 px-4 rounded-xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-xs font-black text-[#040E17] text-center transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
                                 >
                                     <span>{t.pricing.plans.corporate.cta}</span>
-                                    <ArrowRight className="w-3.5 h-3.5 text-[#83DF9C]" />
+                                    <ArrowRight className="w-3.5 h-3.5 text-[#040E17]" />
                                 </button>
 
                                 <button
