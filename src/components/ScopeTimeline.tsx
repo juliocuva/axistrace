@@ -26,7 +26,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
     });
 
     return (
-        <section id="alcance" className="relative z-10 py-24 sm:py-32 px-4 bg-gradient-to-b from-[#040E17] via-[#061826] to-[#040E17] overflow-hidden">
+        <section id="alcance" className="relative z-10 py-24 sm:py-32 px-4 bg-gradient-to-b from-[#FDF9E8] via-[#FAF2CA] to-[#FDF9E8] text-[#082840] overflow-hidden">
             <div className="max-w-6xl mx-auto">
                 {/* Header animado */}
                 <motion.div 
@@ -36,17 +36,17 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                     transition={{ duration: 0.7, ease: "easeOut" }}
                     className="text-center max-w-3xl mx-auto mb-20 sm:mb-28"
                 >
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#83DF9C]/10 text-[#83DF9C] text-xs font-bold uppercase tracking-wider mb-4 border border-[#83DF9C]/25 shadow">
-                        <Compass className="w-4 h-4 text-[#83DF9C]" />
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#83DF9C]/45 text-[#082840] text-xs font-black uppercase tracking-wider mb-4 border border-[#83DF9C] shadow-sm">
+                        <Compass className="w-4 h-4 text-[#082840]" />
                         <span>{t.scope.tag}</span>
                     </div>
-                    <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                    <h2 className="text-3xl sm:text-5xl font-black text-[#082840] tracking-tight leading-tight">
                         {t.scope.title1} <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#83DF9C] via-[#FAF2CA] to-[#83DF9C]">
+                        <span className="text-[#0E5A36]">
                             {t.scope.title2}
                         </span>
                     </h2>
-                    <p className="mt-4 text-xs sm:text-sm md:text-base text-[#FAF2CA]/70 leading-relaxed">
+                    <p className="mt-4 text-xs sm:text-sm md:text-base text-[#082840]/80 font-medium leading-relaxed">
                         {t.scope.subtitle}
                     </p>
                 </motion.div>
@@ -59,9 +59,9 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                         <svg className="w-full h-full" viewBox="0 0 1152 2380" fill="none" preserveAspectRatio="none">
                             <defs>
                                 <linearGradient id="traceGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stopColor="#83DF9C" stopOpacity="0.9" />
-                                    <stop offset="50%" stopColor="#FAF2CA" stopOpacity="0.95" />
-                                    <stop offset="100%" stopColor="#83DF9C" stopOpacity="1" />
+                                    <stop offset="0%" stopColor="#0E5A36" stopOpacity="0.95" />
+                                    <stop offset="50%" stopColor="#082840" stopOpacity="0.95" />
+                                    <stop offset="100%" stopColor="#0E5A36" stopOpacity="1" />
                                 </linearGradient>
                                 <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
                                     <feGaussianBlur stdDeviation="5" result="blur" />
@@ -79,10 +79,10 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                    C 675,790 515,940 495,1100 
                                    C 475,1250 635,1410 655,1565 
                                    C 675,1690 615,1800 576,1915"
-                                stroke="#83DF9C"
+                                stroke="#082840"
                                 strokeWidth="2"
                                 strokeDasharray="6 6"
-                                strokeOpacity="0.18"
+                                strokeOpacity="0.22"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
                             />
@@ -187,7 +187,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                 transition={{ duration: 0.75, ease: "easeOut" }}
                                 className="lg:col-span-6 relative z-20"
                             >
-                                <div className="relative rounded-3xl overflow-hidden border-2 border-[#0C3C60] hover:border-[#83DF9C]/60 transition-all shadow-2xl group h-72 sm:h-84">
+                                <div className="relative rounded-3xl overflow-hidden border-2 border-[#082840]/20 hover:border-[#0E5A36] transition-all shadow-xl group h-72 sm:h-84">
                                     <Image
                                         src="/images/coffee-plantation.jpg"
                                         alt={t.scope.items.coffee.title}
@@ -212,7 +212,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.6, delay: 0.15 }}
-                                    className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#83DF9C] mb-2"
+                                    className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#0E5A36] mb-2"
                                 >
                                     <Coffee className="w-4 h-4" /> {t.scope.items.coffee.tag}
                                 </motion.div>
@@ -222,7 +222,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.65, delay: 0.2 }}
-                                    className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"
+                                    className="text-2xl sm:text-3xl font-black text-[#082840] tracking-tight"
                                 >
                                     {t.scope.items.coffee.title}
                                 </motion.h3>
@@ -232,7 +232,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.65, delay: 0.3 }}
-                                    className="mt-3 text-xs sm:text-sm text-[#FAF2CA]/75 leading-relaxed"
+                                    className="mt-3 text-xs sm:text-sm text-[#082840]/80 font-medium leading-relaxed"
                                 >
                                     {t.scope.items.coffee.desc}
                                 </motion.p>
@@ -242,10 +242,10 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.6, delay: 0.4 }}
-                                    className="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold text-[#83DF9C]"
+                                    className="mt-4 flex flex-wrap gap-2 text-[11px] font-bold text-[#082840]"
                                 >
                                     {t.scope.items.coffee.pills.map((p: string, idx: number) => (
-                                        <span key={idx} className="px-2.5 py-1 rounded-lg bg-[#0C3C60]/50 border border-[#0C3C60]">{p}</span>
+                                        <span key={idx} className="px-2.5 py-1 rounded-full bg-[#83DF9C]/45 border border-[#83DF9C]">{p}</span>
                                     ))}
                                 </motion.div>
                             </div>
@@ -262,7 +262,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.6, delay: 0.15 }}
-                                    className="flex items-center lg:justify-end gap-2 text-xs font-bold uppercase tracking-wider text-[#83DF9C] mb-2"
+                                    className="flex items-center lg:justify-end gap-2 text-xs font-black uppercase tracking-wider text-[#0E5A36] mb-2"
                                 >
                                     <TreePine className="w-4 h-4" /> {t.scope.items.cacao.tag}
                                 </motion.div>
@@ -272,7 +272,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.65, delay: 0.2 }}
-                                    className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"
+                                    className="text-2xl sm:text-3xl font-black text-[#082840] tracking-tight"
                                 >
                                     {t.scope.items.cacao.title}
                                 </motion.h3>
@@ -282,7 +282,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.65, delay: 0.3 }}
-                                    className="mt-3 text-xs sm:text-sm text-[#FAF2CA]/75 leading-relaxed"
+                                    className="mt-3 text-xs sm:text-sm text-[#082840]/80 font-medium leading-relaxed"
                                 >
                                     {t.scope.items.cacao.desc}
                                 </motion.p>
@@ -292,10 +292,10 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.6, delay: 0.4 }}
-                                    className="mt-4 flex flex-wrap lg:justify-end gap-2 text-[11px] font-semibold text-[#83DF9C]"
+                                    className="mt-4 flex flex-wrap lg:justify-end gap-2 text-[11px] font-bold text-[#082840]"
                                 >
                                     {t.scope.items.cacao.pills.map((p: string, idx: number) => (
-                                        <span key={idx} className="px-2.5 py-1 rounded-lg bg-[#0C3C60]/50 border border-[#0C3C60]">{p}</span>
+                                        <span key={idx} className="px-2.5 py-1 rounded-full bg-[#83DF9C]/45 border border-[#83DF9C]">{p}</span>
                                     ))}
                                 </motion.div>
                             </div>
@@ -308,7 +308,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                 transition={{ duration: 0.75, ease: "easeOut" }}
                                 className="lg:col-span-6 order-1 lg:order-2 relative z-20"
                             >
-                                <div className="relative rounded-3xl overflow-hidden border-2 border-[#0C3C60] hover:border-[#83DF9C]/60 transition-all shadow-2xl group h-72 sm:h-84">
+                                <div className="relative rounded-3xl overflow-hidden border-2 border-[#082840]/20 hover:border-[#0E5A36] transition-all shadow-xl group h-72 sm:h-84">
                                     <Image
                                         src="/images/cacao-plantation.jpg"
                                         alt={t.scope.items.cacao.title}
@@ -339,7 +339,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                 transition={{ duration: 0.75, ease: "easeOut" }}
                                 className="lg:col-span-6 relative z-20"
                             >
-                                <div className="relative rounded-3xl overflow-hidden border-2 border-[#0C3C60] hover:border-[#83DF9C]/60 transition-all shadow-2xl group h-72 sm:h-84">
+                                <div className="relative rounded-3xl overflow-hidden border-2 border-[#082840]/20 hover:border-[#0E5A36] transition-all shadow-xl group h-72 sm:h-84">
                                     <Image
                                         src="/images/palm-plantation.jpg"
                                         alt={t.scope.items.palm.title}
@@ -364,7 +364,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.6, delay: 0.15 }}
-                                    className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#83DF9C] mb-2"
+                                    className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#0E5A36] mb-2"
                                 >
                                     <Sparkles className="w-4 h-4" /> {t.scope.items.palm.tag}
                                 </motion.div>
@@ -374,7 +374,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.65, delay: 0.2 }}
-                                    className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"
+                                    className="text-2xl sm:text-3xl font-black text-[#082840] tracking-tight"
                                 >
                                     {t.scope.items.palm.title}
                                 </motion.h3>
@@ -384,7 +384,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.65, delay: 0.3 }}
-                                    className="mt-3 text-xs sm:text-sm text-[#FAF2CA]/75 leading-relaxed"
+                                    className="mt-3 text-xs sm:text-sm text-[#082840]/80 font-medium leading-relaxed"
                                 >
                                     {t.scope.items.palm.desc}
                                 </motion.p>
@@ -394,10 +394,10 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.6, delay: 0.4 }}
-                                    className="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold text-[#83DF9C]"
+                                    className="mt-4 flex flex-wrap gap-2 text-[11px] font-bold text-[#082840]"
                                 >
                                     {t.scope.items.palm.pills.map((p: string, idx: number) => (
-                                        <span key={idx} className="px-2.5 py-1 rounded-lg bg-[#0C3C60]/50 border border-[#0C3C60]">{p}</span>
+                                        <span key={idx} className="px-2.5 py-1 rounded-full bg-[#83DF9C]/45 border border-[#83DF9C]">{p}</span>
                                     ))}
                                 </motion.div>
                             </div>
@@ -414,7 +414,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.6, delay: 0.15 }}
-                                    className="flex items-center lg:justify-end gap-2 text-xs font-bold uppercase tracking-wider text-[#83DF9C] mb-2"
+                                    className="flex items-center lg:justify-end gap-2 text-xs font-black uppercase tracking-wider text-[#0E5A36] mb-2"
                                 >
                                     <ShieldCheck className="w-4 h-4" /> {t.scope.items.cattle.tag}
                                 </motion.div>
@@ -424,7 +424,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.65, delay: 0.2 }}
-                                    className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"
+                                    className="text-2xl sm:text-3xl font-black text-[#082840] tracking-tight"
                                 >
                                     {t.scope.items.cattle.title}
                                 </motion.h3>
@@ -434,7 +434,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.65, delay: 0.3 }}
-                                    className="mt-3 text-xs sm:text-sm text-[#FAF2CA]/75 leading-relaxed"
+                                    className="mt-3 text-xs sm:text-sm text-[#082840]/80 font-medium leading-relaxed"
                                 >
                                     {t.scope.items.cattle.desc}
                                 </motion.p>
@@ -444,10 +444,10 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, margin: "-80px" }}
                                     transition={{ duration: 0.6, delay: 0.4 }}
-                                    className="mt-4 flex flex-wrap lg:justify-end gap-2 text-[11px] font-semibold text-[#83DF9C]"
+                                    className="mt-4 flex flex-wrap lg:justify-end gap-2 text-[11px] font-bold text-[#082840]"
                                 >
                                     {t.scope.items.cattle.pills.map((p: string, idx: number) => (
-                                        <span key={idx} className="px-2.5 py-1 rounded-lg bg-[#0C3C60]/50 border border-[#0C3C60]">{p}</span>
+                                        <span key={idx} className="px-2.5 py-1 rounded-full bg-[#83DF9C]/45 border border-[#83DF9C]">{p}</span>
                                     ))}
                                 </motion.div>
                             </div>
@@ -460,7 +460,7 @@ export default function ScopeTimeline({ t }: ScopeTimelineProps) {
                                 transition={{ duration: 0.75, ease: "easeOut" }}
                                 className="lg:col-span-6 order-1 lg:order-2 relative z-20"
                             >
-                                <div className="relative rounded-3xl overflow-hidden border-2 border-[#0C3C60] hover:border-[#83DF9C]/60 transition-all shadow-2xl group h-72 sm:h-84">
+                                <div className="relative rounded-3xl overflow-hidden border-2 border-[#082840]/20 hover:border-[#0E5A36] transition-all shadow-xl group h-72 sm:h-84">
                                     <Image
                                         src="/images/cattle-ranching.jpg"
                                         alt={t.scope.items.cattle.title}
