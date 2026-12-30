@@ -92,16 +92,26 @@ export default function RootLayout({
         {gaId && (
           <>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              src={
+                gaId.startsWith("GTM-")
+                  ? `https://www.googletagmanager.com/gtm.js?id=${gaId}`
+                  : `https://www.googletagmanager.com/gtag/js?id=${gaId}`
+              }
               strategy="afterInteractive"
             />
             <Script id="google-analytics" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}');
-              `}
+              {gaId.startsWith("GTM-")
+                ? `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                `
+                : `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${gaId}');
+                `}
             </Script>
           </>
         )}
