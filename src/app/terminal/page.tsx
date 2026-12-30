@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useState } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import EUDRGeoreference, { CommodityType } from '@/components/EUDRGeoreference';
 import { ShieldCheck, ArrowLeft } from 'lucide-react';
@@ -15,8 +15,14 @@ function AxisTraceApp() {
     const returnUrl = searchParams.get('returnUrl') || searchParams.get('callback');
     const farmer = searchParams.get('farmer') || searchParams.get('productor');
 
-    // Language state: English first (default), Spanish second
+    // Language state: auto-detect Spanish browsers, English default
     const [lang, setLang] = useState<Language>('en');
+
+    useEffect(() => {
+        if (typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('es')) {
+            setLang('es');
+        }
+    }, []);
 
     const validCommodities: CommodityType[] = ['cafe', 'cacao', 'palma', 'caucho', 'madera', 'ganaderia', 'otro'];
     const initialCommodity: CommodityType = validCommodities.includes(cropParam as CommodityType)

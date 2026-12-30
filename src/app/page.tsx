@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
@@ -34,6 +34,12 @@ export default function LandingPage() {
     const [selectedPlanForPayment, setSelectedPlanForPayment] = useState<PlanPaymentInfo | null>(null);
     const t = translations[lang];
 
+    useEffect(() => {
+        if (typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('es')) {
+            setLang('es');
+        }
+    }, []);
+
     const openPaymentForPlan = (
         title: string,
         priceUsd: string,
@@ -47,14 +53,6 @@ export default function LandingPage() {
 
     return (
         <div className="min-h-screen bg-[#082840] text-[#FAF2CA] flex flex-col selection:bg-[#83DF9C] selection:text-[#0C3C60] font-sans overflow-x-clip">
-            {/* Top Announcement Bar */}
-            <div className="bg-gradient-to-r from-[#00594C] via-[#0C3C60] to-[#082840] border-b border-[#83DF9C]/20 px-4 py-2 text-center text-[11px] font-semibold text-[#FAF2CA] flex items-center justify-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#83DF9C] animate-pulse" />
-                <span>{t.banner.title}</span>
-                <span className="hidden sm:inline text-[#83DF9C]">•</span>
-                <span className="hidden sm:inline text-[#FAF2CA]/80">{t.banner.subtitle}</span>
-            </div>
-
             {/* Top Navigation (Unificado con la Terminal) */}
             <header className="sticky top-0 z-50 bg-[#082840]/95 backdrop-blur-xl border-b border-[#0C3C60]/60 px-4 py-3.5 transition-all shadow-xl">
                 <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -136,11 +134,11 @@ export default function LandingPage() {
                         priority
                         className="object-cover object-center filter brightness-[1.0] contrast-[1.04]"
                     />
-                    {/* Only soft gradient on left behind text; center and right have ZERO dark overlay for 100% natural landscape view */}
-                    <div className="absolute inset-y-0 left-0 w-full sm:w-1/2 bg-gradient-to-r from-[#082840]/90 via-[#082840]/40 to-transparent pointer-events-none" />
+                    {/* Stronger left gradient for crisp text contrast while keeping center/right landscape clear */}
+                    <div className="absolute inset-y-0 left-0 w-full sm:w-3/5 bg-gradient-to-r from-[#040E17]/95 via-[#082840]/75 to-transparent pointer-events-none" />
                 </div>
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-14 pb-14 sm:pb-20 flex flex-col justify-between min-h-[620px] sm:min-h-[680px]">
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-14 pb-14 sm:pb-20 flex flex-col justify-between min-h-[600px] sm:min-h-[650px]">
                     <div className="flex flex-wrap items-center gap-3 mb-6">
                         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#040E17]/70 backdrop-blur-md border border-[#83DF9C]/40 text-[#83DF9C] text-xs font-semibold shadow-lg">
                             <ShieldCheck className="w-4 h-4 text-[#83DF9C]" />
@@ -151,13 +149,13 @@ export default function LandingPage() {
                         </span>
                     </div>
 
-                    <div className="max-w-2xl">
-                        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.08] drop-shadow-md">
+                    <div className="max-w-3xl">
+                        <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black text-white tracking-tight leading-[1.08] drop-shadow-md">
                             {t.hero.title1} <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#83DF9C] via-[#FAF2CA] to-[#83DF9C]">
                                 {t.hero.title2}
                             </span> <br />
-                            {t.hero.title3}
+                            <span className="sm:whitespace-nowrap">{t.hero.title3}</span>
                         </h1>
 
                         <p className="mt-5 text-sm sm:text-base md:text-lg text-[#FAF2CA]/90 font-medium leading-relaxed drop-shadow">
@@ -296,9 +294,6 @@ export default function LandingPage() {
                     </div>
                 </div>
             </section>
-
-            {/* SECCIÓN ALCANCE AGRO CON TRAZO PERIMETRAL EN SCROLL */}
-            <ScopeTimeline t={t} />
 
             {/* SECCIÓN PLANES & PRECIOS (Tonos Unificados con la Terminal y App) */}
             <section id="planes" className="relative z-10 py-20 sm:py-28 px-4 bg-[#082840] text-[#FAF2CA] border-y border-[#0C3C60]/60">
@@ -530,6 +525,9 @@ export default function LandingPage() {
 
                 </div>
             </section>
+
+            {/* SECCIÓN ALCANCE AGRO CON TRAZO PERIMETRAL EN SCROLL */}
+            <ScopeTimeline t={t} />
 
             {/* SECCIÓN FAQ (Preguntas Frecuentes / Base de Conocimiento IA) */}
             <section id="faq" className="relative z-10 py-24 px-4 bg-[#051421] border-t border-[#0C3C60]/60">
