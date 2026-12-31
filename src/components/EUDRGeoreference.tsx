@@ -2217,6 +2217,18 @@ export default function EUDRGeoreference({
                         {/* Modal Footer Actions */}
                         <div className="p-4 bg-[#0C3C60] rounded-b-3xl border-t border-white/10 space-y-2">
                             <button
+                                onClick={() => {
+                                    setShowScreenshotModal(false);
+                                    setShowDeliverableModal(true);
+                                }}
+                                className="w-full bg-[#061826] hover:bg-[#082840] text-[#FAF2CA] border-2 border-[#83DF9C]/60 py-3.5 px-3 rounded-xl font-black uppercase text-xs tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                            >
+                                <Lock className="w-4 h-4 text-[#83DF9C] shrink-0" />
+                                <span>{isEn ? 'Unlock GeoJSON (TRACES NT) & PDF' : 'Desbloquear GeoJSON (TRACES NT) & PDF'}</span>
+                                <ArrowRight className="w-4 h-4 text-[#83DF9C] shrink-0" />
+                            </button>
+
+                            <button
                                 onClick={downloadScreenshotImage}
                                 className="w-full bg-[#83DF9C] hover:bg-[#6fd48b] text-[#0C3C60] py-3.5 rounded-xl font-black uppercase text-xs tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                             >
