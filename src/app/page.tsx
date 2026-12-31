@@ -239,7 +239,7 @@ export default function LandingPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {/* Paso 1: En Finca */}
-                        <div className="group p-6 sm:p-7 rounded-3xl bg-[#E7F8ED] hover:bg-[#082840] border border-[#83DF9C]/60 hover:border-[#83DF9C] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+                        <div className="group p-6 sm:p-7 rounded-3xl bg-[#E7F8ED] hover:bg-[#082840] border border-[#83DF9C]/60 hover:border-[#83DF9C] shadow-sm hover:shadow-2xl hover:scale-[1.03] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
                             <div>
                                 <div className="flex items-center justify-between mb-5">
                                     <div className="w-11 h-11 rounded-2xl bg-[#082840] group-hover:bg-[#83DF9C] text-[#83DF9C] group-hover:text-[#040E17] transition-colors duration-300 flex items-center justify-center">
@@ -264,7 +264,7 @@ export default function LandingPage() {
                         </div>
 
                         {/* Paso 2: En la Nube */}
-                        <div className="group p-6 sm:p-7 rounded-3xl bg-[#E7F8ED] hover:bg-[#082840] border border-[#83DF9C]/60 hover:border-[#83DF9C] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+                        <div className="group p-6 sm:p-7 rounded-3xl bg-[#E7F8ED] hover:bg-[#082840] border border-[#83DF9C]/60 hover:border-[#83DF9C] shadow-sm hover:shadow-2xl hover:scale-[1.03] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
                             <div>
                                 <div className="flex items-center justify-between mb-5">
                                     <div className="w-11 h-11 rounded-2xl bg-[#082840] group-hover:bg-[#83DF9C] text-[#83DF9C] group-hover:text-[#040E17] transition-colors duration-300 flex items-center justify-center">
@@ -289,7 +289,7 @@ export default function LandingPage() {
                         </div>
 
                         {/* Paso 3: En Oficina */}
-                        <div className="group p-6 sm:p-7 rounded-3xl bg-[#E7F8ED] hover:bg-[#082840] border border-[#83DF9C]/60 hover:border-[#83DF9C] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+                        <div className="group p-6 sm:p-7 rounded-3xl bg-[#E7F8ED] hover:bg-[#082840] border border-[#83DF9C]/60 hover:border-[#83DF9C] shadow-sm hover:shadow-2xl hover:scale-[1.03] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
                             <div>
                                 <div className="flex items-center justify-between mb-5">
                                     <div className="w-11 h-11 rounded-2xl bg-[#082840] group-hover:bg-[#83DF9C] text-[#83DF9C] group-hover:text-[#040E17] transition-colors duration-300 flex items-center justify-center">
