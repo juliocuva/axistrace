@@ -24,7 +24,14 @@ export const metadata: Metadata = {
     "Ganadería Bovina",
     "Trazabilidad Primera Milla",
     "Global Forest Watch",
-    "Debida Diligencia"
+    "Debida Diligencia",
+    "EUDR GeoJSON",
+    "EU Deforestation Regulation",
+    "TRACES NT polygon",
+    "EUDR exporter compliance",
+    "EUDR importer due diligence",
+    "Coffee EUDR geolocation",
+    "Cocoa EUDR geolocation"
   ],
   manifest: "/manifest.json",
   icons: {

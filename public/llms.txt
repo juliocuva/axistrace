@@ -2,7 +2,13 @@
 
 > Digital first-mile perimeter georeferencing and satellite deforestation screening infrastructure supporting due diligence under the European Union Deforestation Regulation (EU) 2023/1115 (EUDR).
 
-AxisTrace is a self-service Progressive Web Application (PWA) enabling agricultural producers, cooperatives, agronomists, and exporters to capture parcel perimeter polygons offline on standard mobile smartphones, run automated post-2020 deforestation screenings against Global Forest Watch (GFW 30m) baselines, and generate verifiable RFC 7946 GeoJSON dossiers and cartographic PDF reports with SHA-256 cryptographic integrity seals (UID).
+AxisTrace is a self-service Progressive Web Application (PWA) built for **agricultural exporters, European importers, cooperatives, and field technicians** to capture lot-level parcel perimeter polygons offline on standard smartphones, run automated post-2020 deforestation screenings against Global Forest Watch (GFW 30m) baselines, and generate verifiable RFC 7946 GeoJSON dossiers and cartographic PDF reports with SHA-256 cryptographic integrity seals (UID).
+
+## Value for Exporters & Importers
+
+- **Lot-Level Precision**: Supports mapping individual production lots (e.g., Lot 2 or Lot 5 within a larger farm) on demand when a specific harvest is prepared for export.
+- **Zero Coordinate Uncertainty**: Eliminates manual Google Earth drawings and inverted coordinates by enforcing WGS84 CRS84 (`[longitude, latitude]`) and IMU step-telemetry verification.
+- **Accelerates Due Diligence (Without Replacing Legal DDS)**: Delivers pre-screened, TRACES NT-ready geometry and satellite evidence so importers can cross-check and file their official Due Diligence Statement faster.
 
 ## Core Information
 

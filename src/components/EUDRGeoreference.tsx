@@ -352,6 +352,7 @@ export default function EUDRGeoreference({
     const [capturedScreenshot, setCapturedScreenshot] = useState<string | null>(null);
     const [showScreenshotModal, setShowScreenshotModal] = useState<boolean>(false);
     const [showCancelModal, setShowCancelModal] = useState<boolean>(false);
+    const SAVED_LOT_STORAGE_KEY = 'axistrace_saved_lot_v1';
     const [showDeliverableModal, setShowDeliverableModal] = useState<boolean>(false);
     const [showDirectionArrow, setShowDirectionArrow] = useState<boolean>(false);
     const arrowTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -458,6 +459,77 @@ export default function EUDRGeoreference({
             if (holdIntervalRef.current) clearInterval(holdIntervalRef.current);
         };
     }, []);
+
+    // Restore last completed lot from localStorage (prevents losing walks or payment returns)
+    useEffect(() => {
+        if (typeof window === 'undefined' || initialPolygon) return;
+        try {
+            const raw = localStorage.getItem(SAVED_LOT_STORAGE_KEY);
+            if (!raw) return;
+            const saved = JSON.parse(raw);
+            if (!saved?.geoJsonData || !Array.isArray(saved?.gpsPoints) || saved.gpsPoints.length === 0) return;
+
+            setGpsPoints(saved.gpsPoints);
+            gpsPointsRef.current = saved.gpsPoints;
+            setGeoJsonData(saved.geoJsonData);
+            if (saved.altitudeMeters) {
+                setAltitudeMeters(saved.altitudeMeters);
+                altitudeMetersRef.current = saved.altitudeMeters;
+            }
+            if (saved.immutableHash) setImmutableHash(saved.immutableHash);
+            if (saved.sealedTimestamp) setSealedTimestamp(saved.sealedTimestamp);
+            if (saved.gfwStatus) setGfwStatus(saved.gfwStatus);
+            if (typeof saved.lossHa === 'number') setLossHa(saved.lossHa);
+            if (saved.exportFileName) setExportFileName(saved.exportFileName);
+            if (saved.customLotName) setCustomLotName(saved.customLotName);
+            if (saved.commodity) setCommodity(saved.commodity);
+            if (onPolygonChange) onPolygonChange(saved.geoJsonData);
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('unlocked') === '1' || Boolean(params.get('session_id'))) {
+                setShowDeliverableModal(true);
+            }
+        } catch {
+            // Ignore malformed localStorage entries
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    // Auto-save completed lot to localStorage
+    useEffect(() => {
+        if (typeof window === 'undefined' || !geoJsonData || isCapturing || gpsPoints.length === 0) return;
+        try {
+            localStorage.setItem(
+                SAVED_LOT_STORAGE_KEY,
+                JSON.stringify({
+                    geoJsonData,
+                    gpsPoints,
+                    altitudeMeters,
+                    immutableHash,
+                    sealedTimestamp,
+                    gfwStatus,
+                    lossHa,
+                    exportFileName,
+                    customLotName,
+                    commodity,
+                })
+            );
+        } catch {
+            // Ignore quota/storage errors
+        }
+    }, [
+        geoJsonData,
+        isCapturing,
+        gpsPoints,
+        altitudeMeters,
+        immutableHash,
+        sealedTimestamp,
+        gfwStatus,
+        lossHa,
+        exportFileName,
+        customLotName,
+        commodity,
+    ]);
 
     // Fetch elevation fallback
     const fetchElevation = async (lat: number, lng: number) => {
@@ -1089,6 +1161,12 @@ export default function EUDRGeoreference({
         setGfwStatus('idle');
         setLossHa(0);
         setExportFileName('');
+        // Clear locally persisted lot when user explicitly resets
+        try {
+            localStorage.removeItem(SAVED_LOT_STORAGE_KEY);
+        } catch {
+            // Ignore storage errors
+        }
         if (onPolygonChange) onPolygonChange('');
     };
 
@@ -1344,14 +1422,14 @@ export default function EUDRGeoreference({
                         </div>
                         <div className="min-w-0">
                             <div className="flex items-center gap-1.5 sm:gap-2">
-                                <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#FAF2CA] truncate">
+                                <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#FAF2CA] leading-normal">
                                     AxisTrace // EUDR
                                 </span>
-                                <span className="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-[#83DF9C]/20 text-[#83DF9C] border border-[#83DF9C]/30 font-bold">
+                                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-[#83DF9C]/20 text-[#83DF9C] border border-[#83DF9C]/30 font-bold leading-normal">
                                     Auto 10s
                                 </span>
                             </div>
-                            <p className="text-[9px] sm:text-[10px] text-white/60 truncate">
+                            <p className="text-[9px] sm:text-[10px] text-white/60 leading-normal">
                                 {isEn ? 'Ground Traceability & Unique Identifier (UID)' : 'Trazabilidad Terrestre & Identificador Único Verificable (UID)'}
                             </p>
                         </div>
@@ -1359,7 +1437,7 @@ export default function EUDRGeoreference({
 
                     <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
                         {/* GPS Accuracy Badge */}
-                        <div className="flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-white/5 border border-white/10 text-[9px] sm:text-[10px] font-mono">
+                        <div className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] sm:text-[10px] font-mono leading-normal">
                             <span
                                 className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${
                                     !gpsAccuracy
@@ -1581,16 +1659,16 @@ export default function EUDRGeoreference({
                 {/* METRICS & AUDIT DECK: ONLY SHOWN AFTER MAPPING IS COMPLETED */}
                 {isCompleted && (
                     <>
-                        <div className="bg-[#082840] p-3 sm:p-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3 text-white animate-in fade-in">
+                        <div className="bg-[#082840] p-3 sm:p-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3 text-white animate-in fade-in leading-normal">
                             {/* 1. Área */}
-                            <div className="bg-white/5 p-2.5 sm:p-3 rounded-xl border border-white/10 shadow-sm">
-                                <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-white/60">
+                            <div className="bg-white/5 p-3 rounded-xl border border-white/10 shadow-sm">
+                                <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-white/60 leading-normal">
                                     {isEn ? 'Parcel Area' : 'Área Parcela'}
                                 </p>
-                                <p className="text-lg sm:text-xl font-black text-[#83DF9C] font-mono mt-0.5">
+                                <p className="text-lg sm:text-xl font-black text-[#83DF9C] font-mono mt-0.5 leading-snug">
                                     {areaHa > 0 ? `${areaHa} ha` : '--'}
                                 </p>
-                                <p className="text-[8px] sm:text-[9px] font-medium text-white/60 truncate">
+                                <p className="text-[8px] sm:text-[9px] font-medium text-white/60 leading-normal">
                                     {areaHa > 0
                                         ? `≈ ${Math.round(areaHa * 10000).toLocaleString(isEn ? 'en-US' : 'es-CO')} m²`
                                         : (isEn ? 'Pacing perimeter' : 'Caminando lindero')}
@@ -1598,14 +1676,14 @@ export default function EUDRGeoreference({
                             </div>
 
                             {/* 2. Perímetro */}
-                            <div className="bg-white/5 p-2.5 sm:p-3 rounded-xl border border-white/10 shadow-sm">
-                                <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-white/60">
+                            <div className="bg-white/5 p-3 rounded-xl border border-white/10 shadow-sm">
+                                <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-white/60 leading-normal">
                                     {isEn ? 'Perimeter' : 'Perímetro'}
                                 </p>
-                                <p className="text-lg sm:text-xl font-black text-[#FAF2CA] font-mono mt-0.5">
+                                <p className="text-lg sm:text-xl font-black text-[#FAF2CA] font-mono mt-0.5 leading-snug">
                                     {perimeterMeters > 0 ? `${perimeterMeters} m` : '--'}
                                 </p>
-                                <p className="text-[8px] sm:text-[9px] font-medium text-white/60 truncate">
+                                <p className="text-[8px] sm:text-[9px] font-medium text-white/60 leading-normal">
                                     {perimeterMeters > 0
                                         ? `${(perimeterMeters / 1000).toFixed(2)} ${isEn ? 'km surveyed' : 'km recorridos'}`
                                         : (isEn ? 'Logging steps' : 'Midiendo paso')}
@@ -1636,7 +1714,7 @@ export default function EUDRGeoreference({
                                 <p className="text-lg sm:text-xl font-black text-white font-mono mt-0.5">
                                     {altitudeMeters ? `${altitudeMeters.toLocaleString(isEn ? 'en-US' : 'es-CO')} m` : '--'}
                                 </p>
-                                <p className="text-[8px] sm:text-[9px] font-medium text-white/60 truncate">
+                                <p className="text-[8px] sm:text-[9px] font-medium text-white/60 leading-normal">
                                     {altitudeMeters
                                         ? `${altitudeMeters.toLocaleString(isEn ? 'en-US' : 'es-CO')} ${isEn ? 'masl' : 'm.s.n.m.'}`
                                         : (isEn ? 'Tap to set' : 'Toca para fijar')}
@@ -1648,12 +1726,12 @@ export default function EUDRGeoreference({
                                 <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-white/60">
                                     {isEn ? 'EUDR Standard' : 'Normativa EUDR'}
                                 </p>
-                                <p className="text-[11px] sm:text-xs font-black text-[#83DF9C] mt-1 uppercase truncate">
+                                <p className="text-[11px] sm:text-xs font-black text-[#83DF9C] mt-1 uppercase leading-normal">
                                     {areaHa > 4
                                         ? (isEn ? 'Mandatory Polygon' : 'Polígono Obligatorio')
                                         : (isEn ? 'Point or Polygon' : 'Punto o Polígono')}
                                 </p>
-                                <p className="text-[8px] sm:text-[9px] font-medium text-white/60 truncate">
+                                <p className="text-[8px] sm:text-[9px] font-medium text-white/60 leading-normal">
                                     {areaHa > 4
                                         ? '> 4 ha (Art. 9.1.d)'
                                         : (isEn ? '≤ 4 ha (Point / Polygon)' : '≤ 4 ha (Punto o Polígono)')}
@@ -1690,7 +1768,7 @@ export default function EUDRGeoreference({
                                                 : 'bg-amber-400 animate-pulse'
                                         }`}
                                     ></span>
-                                    <span className="truncate text-white">
+                                    <span className="leading-normal text-white">
                                         {isGfwValidating
                                             ? (isEn ? 'Checking Satellite...' : 'Consultando Satélite...')
                                             : gfwStatus === 'secure'
@@ -1701,7 +1779,7 @@ export default function EUDRGeoreference({
                                     </span>
                                 </p>
                                 <p
-                                    className={`text-[8px] sm:text-[9px] font-black ${
+                                    className={`text-[8px] sm:text-[9px] font-black leading-normal ${
                                         isGfwValidating
                                             ? 'text-sky-300'
                                             : gfwStatus === 'secure'
@@ -1720,7 +1798,7 @@ export default function EUDRGeoreference({
                                         : (isEn ? 'UNVERIFIED (GFW UMD 30M)' : 'NO VERIFICADO (GFW UMD 30M)')}
                                 </p>
                                 {!isGfwValidating && gfwStatus === 'unverified' && gfwErrorMsg && (
-                                    <p className="text-[8px] text-amber-200/80 mt-0.5 truncate" title={gfwErrorMsg}>
+                                    <p className="text-[8px] text-amber-200/80 mt-0.5 leading-normal break-words" title={gfwErrorMsg}>
                                         {gfwErrorMsg}
                                     </p>
                                 )}
@@ -1734,7 +1812,7 @@ export default function EUDRGeoreference({
                                 <span className="font-black text-[#83DF9C] uppercase tracking-wider shrink-0">
                                     {isEn ? 'Integrity UID:' : 'Sello Integridad (UID):'}
                                 </span>
-                                <span className="font-mono text-white/95 truncate">
+                                <span className="font-mono text-white/95 leading-normal break-all">
                                     {immutableHash
                                         ? `AXIS-UID-${immutableHash.slice(0, 16)}...${immutableHash.slice(-8)}`
                                         : (isEn ? 'Generating seal...' : 'Generando sello...')}
@@ -1760,8 +1838,8 @@ export default function EUDRGeoreference({
                                 </span>
                             </div>
                             <div className="flex items-center gap-1.5 sm:gap-2">
-                                <span className="font-bold text-white/80">{isEn ? 'Timestamp:' : 'Fecha y Hora:'}</span>
-                                <span className="font-mono font-bold text-[#83DF9C] bg-white/10 px-2.5 py-0.5 rounded text-[10px] border border-[#83DF9C]/30 shadow-sm">
+                                <span className="font-bold text-white/80 leading-normal">{isEn ? 'Timestamp:' : 'Fecha y Hora:'}</span>
+                                <span className="font-mono font-bold text-[#83DF9C] bg-white/10 px-2.5 py-1 rounded text-[10px] border border-[#83DF9C]/30 shadow-sm leading-normal">
                                     {currentTimestampDisplay}
                                 </span>
                                 <span className="text-white/40">•</span>

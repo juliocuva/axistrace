@@ -135,6 +135,22 @@ export default function JsonLd() {
           text: 'Modelo 100% autoservicio sin reuniones ni suscripciones forzosas: Verificación Satelital ($10 USD / predio), Pase Caminata Digital ($25 USD / predio de 1 a 5 ha) y Bolsa Corporativa ($650 USD / 100 predios, $6,50 por predio). Pago automático con tarjeta de crédito/débito, PSE y medios electrónicos locales o internacionales.',
         },
       },
+      {
+        '@type': 'Question',
+        name: 'How do agricultural exporters and EU importers use AxisTrace for EUDR lot geolocation?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Exporters and European importers use AxisTrace to collect verified, lot-level IETF RFC 7946 GeoJSON polygons directly from origin (such as specific coffee or cocoa lots within a farm), screen them against Global Forest Watch post-2020 deforestation baselines, and receive a SHA-256 integrity seal (UID) to accelerate their TRACES NT Due Diligence Statement without customs delays.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does AxisTrace replace official operator due diligence under EU Regulation 2023/1115?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. AxisTrace accelerates first-mile geolocation and eliminates coordinate uncertainty at origin, but legal responsibility for the Due Diligence Statement (DDS) in TRACES NT remains with the EU operator or importer.',
+        },
+      },
     ],
   };
 
