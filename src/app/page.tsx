@@ -239,76 +239,76 @@ export default function LandingPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {/* Paso 1: En Finca */}
-                        <div className="p-6 sm:p-7 rounded-3xl bg-[#F6F9F7] border border-[#DCE7E1] flex flex-col justify-between">
+                        <div className="group p-6 sm:p-7 rounded-3xl bg-[#E7F8ED] hover:bg-[#082840] border border-[#83DF9C]/60 hover:border-[#83DF9C] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
                             <div>
                                 <div className="flex items-center justify-between mb-5">
-                                    <div className="w-11 h-11 rounded-2xl bg-[#082840] text-[#83DF9C] flex items-center justify-center">
+                                    <div className="w-11 h-11 rounded-2xl bg-[#082840] group-hover:bg-[#83DF9C] text-[#83DF9C] group-hover:text-[#040E17] transition-colors duration-300 flex items-center justify-center">
                                         <Smartphone className="w-5 h-5" />
                                     </div>
-                                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#83DF9C]/35 text-[#082840]">
+                                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#83DF9C]/45 group-hover:bg-[#83DF9C]/20 text-[#082840] group-hover:text-[#83DF9C] transition-colors duration-300">
                                         {lang === 'es' ? 'Paso 1 • En Finca' : 'Step 1 • In Field'}
                                     </span>
                                 </div>
-                                <h3 className="text-lg font-black text-[#082840] mb-2">
+                                <h3 className="text-lg font-black text-[#082840] group-hover:text-white transition-colors duration-300 mb-2">
                                     {lang === 'es' ? 'El productor camina gratis' : 'Producer walks for free'}
                                 </h3>
-                                <p className="text-xs sm:text-sm text-[#082840]/75 leading-relaxed">
+                                <p className="text-xs sm:text-sm text-[#082840]/80 group-hover:text-[#FAF2CA]/85 transition-colors duration-300 leading-relaxed">
                                     {lang === 'es'
                                         ? 'Abre el enlace en su celular sin descargar apps ni tener señal. Recorre el lindero en Modo Bolsillo sin pagar nada.'
                                         : 'Opens a browser link with zero app store downloads or cell signal. Walks the perimeter in Pocket Mode at $0 cost.'}
                                 </p>
                             </div>
-                            <div className="mt-5 pt-4 border-t border-[#DCE7E1] text-[11px] font-bold text-[#0E5A36]">
+                            <div className="mt-5 pt-4 border-t border-[#83DF9C]/45 group-hover:border-white/15 text-[11px] font-bold text-[#0E5A36] group-hover:text-[#83DF9C] transition-colors duration-300">
                                 ✓ {lang === 'es' ? 'Sin App Store • Offline • $0 para el productor' : 'No App Store • Offline • $0 for producer'}
                             </div>
                         </div>
 
                         {/* Paso 2: En la Nube */}
-                        <div className="p-6 sm:p-7 rounded-3xl bg-[#F6F9F7] border border-[#DCE7E1] flex flex-col justify-between">
+                        <div className="group p-6 sm:p-7 rounded-3xl bg-[#E7F8ED] hover:bg-[#082840] border border-[#83DF9C]/60 hover:border-[#83DF9C] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
                             <div>
                                 <div className="flex items-center justify-between mb-5">
-                                    <div className="w-11 h-11 rounded-2xl bg-[#082840] text-[#83DF9C] flex items-center justify-center">
+                                    <div className="w-11 h-11 rounded-2xl bg-[#082840] group-hover:bg-[#83DF9C] text-[#83DF9C] group-hover:text-[#040E17] transition-colors duration-300 flex items-center justify-center">
                                         <Satellite className="w-5 h-5" />
                                     </div>
-                                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#83DF9C]/35 text-[#082840]">
+                                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#83DF9C]/45 group-hover:bg-[#83DF9C]/20 text-[#082840] group-hover:text-[#83DF9C] transition-colors duration-300">
                                         {lang === 'es' ? 'Paso 2 • Validación' : 'Step 2 • Check'}
                                     </span>
                                 </div>
-                                <h3 className="text-lg font-black text-[#082840] mb-2">
+                                <h3 className="text-lg font-black text-[#082840] group-hover:text-white transition-colors duration-300 mb-2">
                                     {lang === 'es' ? 'Limpieza GPS y cruce satelital' : 'GPS cleanup & satellite check'}
                                 </h3>
-                                <p className="text-xs sm:text-sm text-[#082840]/75 leading-relaxed">
+                                <p className="text-xs sm:text-sm text-[#082840]/80 group-hover:text-[#FAF2CA]/85 transition-colors duration-300 leading-relaxed">
                                     {lang === 'es'
                                         ? 'Filtra saltos bajo sombra de café o cacao, cierra el polígono en WGS84 y revisa pérdida de bosque post-2020 con GFW 30M.'
                                         : 'Filters GPS drift under canopy, closes the WGS84 polygon, and screens post-2020 tree cover loss via GFW 30M.'}
                                 </p>
                             </div>
-                            <div className="mt-5 pt-4 border-t border-[#DCE7E1] text-[11px] font-bold text-[#0E5A36]">
+                            <div className="mt-5 pt-4 border-t border-[#83DF9C]/45 group-hover:border-white/15 text-[11px] font-bold text-[#0E5A36] group-hover:text-[#83DF9C] transition-colors duration-300">
                                 ✓ {t.hero.telemetry.accuracyVal} • {t.hero.telemetry.deforestationVal}
                             </div>
                         </div>
 
                         {/* Paso 3: En Oficina */}
-                        <div className="p-6 sm:p-7 rounded-3xl bg-[#F6F9F7] border border-[#DCE7E1] flex flex-col justify-between">
+                        <div className="group p-6 sm:p-7 rounded-3xl bg-[#E7F8ED] hover:bg-[#082840] border border-[#83DF9C]/60 hover:border-[#83DF9C] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
                             <div>
                                 <div className="flex items-center justify-between mb-5">
-                                    <div className="w-11 h-11 rounded-2xl bg-[#082840] text-[#83DF9C] flex items-center justify-center">
+                                    <div className="w-11 h-11 rounded-2xl bg-[#082840] group-hover:bg-[#83DF9C] text-[#83DF9C] group-hover:text-[#040E17] transition-colors duration-300 flex items-center justify-center">
                                         <FileText className="w-5 h-5" />
                                     </div>
-                                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#83DF9C]/35 text-[#082840]">
+                                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#83DF9C]/45 group-hover:bg-[#83DF9C]/20 text-[#082840] group-hover:text-[#83DF9C] transition-colors duration-300">
                                         {lang === 'es' ? 'Paso 3 • Entregables' : 'Step 3 • Files'}
                                     </span>
                                 </div>
-                                <h3 className="text-lg font-black text-[#082840] mb-2">
+                                <h3 className="text-lg font-black text-[#082840] group-hover:text-white transition-colors duration-300 mb-2">
                                     {lang === 'es' ? 'Descargas listo para TRACES NT' : 'Download TRACES NT-ready files'}
                                 </h3>
-                                <p className="text-xs sm:text-sm text-[#082840]/75 leading-relaxed">
+                                <p className="text-xs sm:text-sm text-[#082840]/80 group-hover:text-[#FAF2CA]/85 transition-colors duration-300 leading-relaxed">
                                     {lang === 'es'
                                         ? 'Pruebas 1 predio gratis en pantalla y desbloqueas al instante con tarjeta o PSE el GeoJSON RFC 7946 y PDF A4 con QR.'
                                         : 'Preview 1 plot free on screen and unlock RFC 7946 GeoJSON + A4 PDF with QR and SHA-256 seal instantly by card.'}
                                 </p>
                             </div>
-                            <div className="mt-5 pt-4 border-t border-[#DCE7E1] text-[11px] font-bold text-[#0E5A36]">
+                            <div className="mt-5 pt-4 border-t border-[#83DF9C]/45 group-hover:border-white/15 text-[11px] font-bold text-[#0E5A36] group-hover:text-[#83DF9C] transition-colors duration-300">
                                 ✓ GeoJSON RFC 7946 + PDF QR + SHA-256
                             </div>
                         </div>
