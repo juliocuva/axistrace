@@ -104,13 +104,6 @@ export default function LandingPage() {
                             </button>
                         </div>
 
-                        <a
-                            href="#planes"
-                            className="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-all border border-white/15"
-                        >
-                            <span>{t.nav.pricing}</span>
-                        </a>
-
                         <Link
                             href="/terminal"
                             className="px-4 py-2 rounded-xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-[#040E17] font-extrabold text-xs shadow-lg shadow-[#83DF9C]/20 hover:scale-[1.03] transition-all flex items-center gap-1.5"
@@ -171,13 +164,6 @@ export default function LandingPage() {
                                 <span>{t.hero.ctaPrimary}</span>
                                 <ArrowRight className="w-4 h-4 text-[#040E17]" />
                             </Link>
-                            <a
-                                href="#planes"
-                                className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-[#040E17]/75 hover:bg-[#040E17] backdrop-blur-md border border-[#FAF2CA]/30 text-xs font-bold text-white transition-all flex items-center justify-center gap-2"
-                            >
-                                <FileText className="w-4 h-4 text-[#83DF9C]" />
-                                <span>{t.hero.ctaSecondary}</span>
-                            </a>
                         </div>
                         <div className="mt-3 text-[11px] text-[#FAF2CA]/70 flex flex-wrap items-center gap-2">
                             <span>✓ {t.hero.perks[0]}</span>
@@ -224,78 +210,119 @@ export default function LandingPage() {
                 </div>
             </section>
 
-            {/* SECCIÓN DEMO & CÓMO FUNCIONA (DESPUÉS DEL HERO) */}
-            <section id="plataforma" className="relative z-10 py-16 sm:py-24 px-4 bg-[#040E17] border-b border-[#0C3C60]/60 overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(131,223,156,0.12),transparent_60%)] pointer-events-none" />
-                <div className="max-w-5xl mx-auto relative z-10">
-                    <div className="rounded-3xl bg-gradient-to-br from-[#082840]/95 via-[#051828] to-[#040E17] border-2 border-[#83DF9C]/45 p-6 sm:p-9 shadow-[0_24px_70px_rgba(0,0,0,0.55)] space-y-6">
-                        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#83DF9C]/20">
-                            <div className="flex items-center gap-2.5">
-                                <div className="w-8 h-8 rounded-xl bg-[#83DF9C]/15 border border-[#83DF9C]/40 flex items-center justify-center">
-                                    <Activity className="w-4 h-4 text-[#83DF9C] animate-pulse" />
-                                </div>
-                                <h2 className="text-lg sm:text-2xl font-black text-white">{t.hero.demo.title}</h2>
-                            </div>
-                            <span className="text-[11px] uppercase font-black px-3.5 py-1 rounded-full bg-[#83DF9C] text-[#040E17] shadow">
-                                {t.hero.demo.badge}
-                            </span>
-                        </div>
+            {/* SECCIÓN CÓMO FUNCIONA (DIDÁCTICA EN 3 PASOS VISUALES) */}
+            <section id="plataforma" className="relative z-10 py-16 sm:py-24 px-4 bg-white text-[#040E17] border-b border-[#E2ECE7]">
+                <div className="max-w-6xl mx-auto">
+                    <div className="text-center max-w-2xl mx-auto mb-12">
+                        <span className="inline-block text-[11px] uppercase font-black px-3.5 py-1 rounded-full bg-[#83DF9C]/40 text-[#082840] border border-[#83DF9C] mb-3">
+                            {t.hero.demo.badge}
+                        </span>
+                        <h2 className="text-2xl sm:text-4xl font-black text-[#082840] tracking-tight">
+                            {t.hero.demo.title}
+                        </h2>
+                        <p className="mt-2.5 text-xs sm:text-sm text-[#082840]/75 font-medium leading-relaxed">
+                            {t.hero.demo.subtitle}
+                        </p>
+                    </div>
 
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <div className="lg:col-span-7 space-y-4">
-                                <p className="text-xs sm:text-sm text-[#FAF2CA]/90 leading-relaxed">
-                                    {t.hero.demo.subtitle}
+                    {process.env.NEXT_PUBLIC_DEMO_VIDEO_URL && (
+                        <div className="max-w-3xl mx-auto mb-12 aspect-video rounded-2xl overflow-hidden border border-[#D4E2DC] bg-black shadow-lg">
+                            <iframe
+                                src={process.env.NEXT_PUBLIC_DEMO_VIDEO_URL}
+                                title={t.hero.demo.title}
+                                className="w-full h-full"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowFullScreen
+                            />
+                        </div>
+                    )}
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {/* Paso 1: En Finca */}
+                        <div className="p-6 sm:p-7 rounded-3xl bg-[#F6F9F7] border border-[#DCE7E1] flex flex-col justify-between">
+                            <div>
+                                <div className="flex items-center justify-between mb-5">
+                                    <div className="w-11 h-11 rounded-2xl bg-[#082840] text-[#83DF9C] flex items-center justify-center">
+                                        <Smartphone className="w-5 h-5" />
+                                    </div>
+                                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#83DF9C]/35 text-[#082840]">
+                                        {lang === 'es' ? 'Paso 1 • En Finca' : 'Step 1 • In Field'}
+                                    </span>
+                                </div>
+                                <h3 className="text-lg font-black text-[#082840] mb-2">
+                                    {lang === 'es' ? 'El productor camina gratis' : 'Producer walks for free'}
+                                </h3>
+                                <p className="text-xs sm:text-sm text-[#082840]/75 leading-relaxed">
+                                    {lang === 'es'
+                                        ? 'Abre el enlace en su celular sin descargar apps ni tener señal. Recorre el lindero en Modo Bolsillo sin pagar nada.'
+                                        : 'Opens a browser link with zero app store downloads or cell signal. Walks the perimeter in Pocket Mode at $0 cost.'}
                                 </p>
-                                <ul className="space-y-3 text-xs sm:text-sm text-white font-semibold">
-                                    {t.hero.demo.steps.map((step, idx) => (
-                                        <li key={idx} className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#040E17]/80 border border-[#83DF9C]/25 shadow-md">
-                                            <span className="w-7 h-7 rounded-xl bg-[#83DF9C] text-[#040E17] font-black text-xs flex items-center justify-center shrink-0">
-                                                {idx + 1}
-                                            </span>
-                                            <span>{step.replace(/^\d+\.\s*/, '')}</span>
-                                        </li>
-                                    ))}
-                                </ul>
                             </div>
-
-                            <div className="lg:col-span-5 space-y-4">
-                                {process.env.NEXT_PUBLIC_DEMO_VIDEO_URL && (
-                                    <div className="aspect-video w-full rounded-2xl overflow-hidden border border-[#83DF9C]/40 bg-black shadow-xl">
-                                        <iframe
-                                            src={process.env.NEXT_PUBLIC_DEMO_VIDEO_URL}
-                                            title={t.hero.demo.title}
-                                            className="w-full h-full"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowFullScreen
-                                        />
-                                    </div>
-                                )}
-
-                                <div className="grid grid-cols-3 gap-2.5 text-[11px]">
-                                    <div className="p-3 rounded-xl bg-[#040E17]/85 border border-[#83DF9C]/25">
-                                        <div className="text-[#FAF2CA]/60">{t.hero.telemetry.accuracy}</div>
-                                        <div className="font-black text-[#83DF9C] mt-1">{t.hero.telemetry.accuracyVal}</div>
-                                    </div>
-                                    <div className="p-3 rounded-xl bg-[#040E17]/85 border border-[#83DF9C]/25">
-                                        <div className="text-[#FAF2CA]/60">{t.hero.telemetry.deforestation}</div>
-                                        <div className="font-black text-white mt-1">{t.hero.telemetry.deforestationVal}</div>
-                                    </div>
-                                    <div className="p-3 rounded-xl bg-[#040E17]/85 border border-[#83DF9C]/25">
-                                        <div className="text-[#FAF2CA]/60">{t.hero.telemetry.crypto}</div>
-                                        <div className="font-mono font-black text-[#83DF9C] mt-1">{t.hero.telemetry.cryptoVal}</div>
-                                    </div>
-                                </div>
-
-                                <Link
-                                    href="/terminal"
-                                    className="w-full py-3.5 px-5 rounded-xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-xs sm:text-sm font-black text-[#040E17] transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#83DF9C]/25 hover:scale-[1.01]"
-                                >
-                                    <Compass className="w-4 h-4" />
-                                    <span>{t.hero.demo.cta}</span>
-                                    <ArrowRight className="w-4 h-4" />
-                                </Link>
+                            <div className="mt-5 pt-4 border-t border-[#DCE7E1] text-[11px] font-bold text-[#0E5A36]">
+                                ✓ {lang === 'es' ? 'Sin App Store • Offline • $0 para el productor' : 'No App Store • Offline • $0 for producer'}
                             </div>
                         </div>
+
+                        {/* Paso 2: En la Nube */}
+                        <div className="p-6 sm:p-7 rounded-3xl bg-[#F6F9F7] border border-[#DCE7E1] flex flex-col justify-between">
+                            <div>
+                                <div className="flex items-center justify-between mb-5">
+                                    <div className="w-11 h-11 rounded-2xl bg-[#082840] text-[#83DF9C] flex items-center justify-center">
+                                        <Satellite className="w-5 h-5" />
+                                    </div>
+                                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#83DF9C]/35 text-[#082840]">
+                                        {lang === 'es' ? 'Paso 2 • Validación' : 'Step 2 • Check'}
+                                    </span>
+                                </div>
+                                <h3 className="text-lg font-black text-[#082840] mb-2">
+                                    {lang === 'es' ? 'Limpieza GPS y cruce satelital' : 'GPS cleanup & satellite check'}
+                                </h3>
+                                <p className="text-xs sm:text-sm text-[#082840]/75 leading-relaxed">
+                                    {lang === 'es'
+                                        ? 'Filtra saltos bajo sombra de café o cacao, cierra el polígono en WGS84 y revisa pérdida de bosque post-2020 con GFW 30M.'
+                                        : 'Filters GPS drift under canopy, closes the WGS84 polygon, and screens post-2020 tree cover loss via GFW 30M.'}
+                                </p>
+                            </div>
+                            <div className="mt-5 pt-4 border-t border-[#DCE7E1] text-[11px] font-bold text-[#0E5A36]">
+                                ✓ {t.hero.telemetry.accuracyVal} • {t.hero.telemetry.deforestationVal}
+                            </div>
+                        </div>
+
+                        {/* Paso 3: En Oficina */}
+                        <div className="p-6 sm:p-7 rounded-3xl bg-[#F6F9F7] border border-[#DCE7E1] flex flex-col justify-between">
+                            <div>
+                                <div className="flex items-center justify-between mb-5">
+                                    <div className="w-11 h-11 rounded-2xl bg-[#082840] text-[#83DF9C] flex items-center justify-center">
+                                        <FileText className="w-5 h-5" />
+                                    </div>
+                                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#83DF9C]/35 text-[#082840]">
+                                        {lang === 'es' ? 'Paso 3 • Entregables' : 'Step 3 • Files'}
+                                    </span>
+                                </div>
+                                <h3 className="text-lg font-black text-[#082840] mb-2">
+                                    {lang === 'es' ? 'Descargas listo para TRACES NT' : 'Download TRACES NT-ready files'}
+                                </h3>
+                                <p className="text-xs sm:text-sm text-[#082840]/75 leading-relaxed">
+                                    {lang === 'es'
+                                        ? 'Pruebas 1 predio gratis en pantalla y desbloqueas al instante con tarjeta o PSE el GeoJSON RFC 7946 y PDF A4 con QR.'
+                                        : 'Preview 1 plot free on screen and unlock RFC 7946 GeoJSON + A4 PDF with QR and SHA-256 seal instantly by card.'}
+                                </p>
+                            </div>
+                            <div className="mt-5 pt-4 border-t border-[#DCE7E1] text-[11px] font-bold text-[#0E5A36]">
+                                ✓ GeoJSON RFC 7946 + PDF QR + SHA-256
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="mt-10 flex justify-center">
+                        <Link
+                            href="/terminal"
+                            className="px-8 py-4 rounded-2xl bg-[#83DF9C] hover:bg-[#9cf0b3] text-sm font-black text-[#040E17] transition-all inline-flex items-center gap-2 shadow-sm"
+                        >
+                            <Compass className="w-4 h-4" />
+                            <span>{t.hero.demo.cta}</span>
+                            <ArrowRight className="w-4 h-4" />
+                        </Link>
                     </div>
                 </div>
             </section>
